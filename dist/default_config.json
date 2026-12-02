@@ -1658,7 +1658,7 @@
       }
     },
     {
-      "condition": "versionNumber>13402 && abTagNumber>1 && isCNPlugin==false",
+      "condition": "versionNumber>13402 && abTagNumber>0 && isCNPlugin==false",
       "advanceConfig": {
         "loginAiQuotaGift.add": {
           "enabled": true
@@ -23844,6 +23844,6 @@
       "isTransformPreTagNewLine": true
     }
   ],
-  "buildinConfigUpdatedAt": "2026-11-30T09:56:12.087Z",
+  "buildinConfigUpdatedAt": "2026-12-02T06:26:51.666Z",
   "latestVersion": "1.35.4"
 }
