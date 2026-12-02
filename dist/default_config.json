@@ -27,6 +27,8 @@
   "useInlinePopupMembershipPrompt": false,
   "enableSubtitleAutoAdapt": true,
   "enableSubtitleAutoAdaptCheck": true,
+  "enableMangaAutoAdapt": true,
+  "enableMangaAutoAdaptCheck": true,
   "subtitleAutoAdaptPromptBlockUrls": [
     "youtube.com",
     "*.youtube.com",
@@ -172,6 +174,12 @@
     "rewardCenter": {
       "disabledAt": ""
     }
+  },
+  "subscriptionRenewal": {
+    "enabled": false,
+    "maxSubscriptionAgeMonths": 1,
+    "minActiveDays": 1,
+    "daysBeforeExpiry": 5
   },
   "loginAiQuotaGift": {
     "enabled": false,
@@ -1308,6 +1316,14 @@
       }
     },
     {
+      "condition": "abTagNumber<2",
+      "advanceConfig": {
+        "subscriptionRenewal.add": {
+          "enabled": true
+        }
+      }
+    },
+    {
       "condition": "versionNumber>13108",
       "advanceConfig": {
         "adBanner": {
@@ -1349,6 +1365,25 @@
               "startTime": "2026-07-01 00:00:00",
               "endTime": "2027-07-01 00:00:00",
               "condition": "isLogin==false && isPro==false && isMax==false && isTeam==false && isCNPlugin==false && isRewardCenterDisabled==false"
+            },
+            {
+              "id": "subscription-renewal",
+              "startTime": "2026-12-01T00:00:00",
+              "dismissUntil": "endOfMonth",
+              "condition": "abTagNumber<2 && subscriptionRenewalEligible==true",
+              "backgroundImage": {
+                "zh-CN": "https://s.immersivetranslate.com/assets/r2-uploads/assets/r2-uploads/subscription-renewal/20261113/subscription-renewal-20261113-zh-CN-6c4349d5.png",
+                "zh-TW": "https://s.immersivetranslate.com/assets/r2-uploads/assets/r2-uploads/subscription-renewal/20261113/subscription-renewal-20261113-zh-TW-c87abc79.png",
+                "en": "https://s.immersivetranslate.com/assets/r2-uploads/assets/r2-uploads/subscription-renewal/20261113/subscription-renewal-20261113-en-9e857996.png",
+                "ja": "https://s.immersivetranslate.com/assets/r2-uploads/assets/r2-uploads/subscription-renewal/20261113/subscription-renewal-20261113-ja-9641c12b.png",
+                "ko": "https://s.immersivetranslate.com/assets/r2-uploads/assets/r2-uploads/subscription-renewal/20261113/subscription-renewal-20261113-ko-8a8c9861.png",
+                "ar": "https://s.immersivetranslate.com/assets/r2-uploads/assets/r2-uploads/subscription-renewal/20261113/subscription-renewal-20261113-ar-e94b74d7.png",
+                "zh-HK": "https://s.immersivetranslate.com/assets/r2-uploads/assets/r2-uploads/subscription-renewal/20261113/subscription-renewal-20261113-zh-TW-c87abc79.png"
+              },
+              "action": {
+                "type": "openUrl",
+                "url": "https://immersivetranslate.com/pricing/?utm_source=extension&utm_medium=extension_banner&utm_campaign=subscription_renewal"
+              }
             }
           ]
         }
@@ -1393,7 +1428,8 @@
           "imageRule.add": {
             "supportPlatform": {
               "chrome_pc": "all",
-              "imtIOS_mobile": "all"
+              "imtIOS_mobile": "all",
+              "imtIOSNew_mobile": "all"
             }
           }
         }
@@ -2336,6 +2372,7 @@
         },
         {
           "models": [
+            "^gpt-6\\.1-terra$",
             "gpt-6-sol",
             "gpt-6-luna",
             "gpt-5.6",
@@ -2380,6 +2417,7 @@
         },
         {
           "models": [
+            "^gpt-6\\.1-terra$",
             "gpt-6-sol",
             "gpt-6-luna",
             "gpt-5.6",
@@ -2414,6 +2452,7 @@
         },
         {
           "models": [
+            "^gpt-6\\.2-sol$",
             "^gpt-6\\.1-sol$",
             "^gpt-6-astra$"
           ],
@@ -2424,6 +2463,7 @@
         },
         {
           "models": [
+            "^gpt-6\\.2-sol$",
             "^gpt-6\\.1-sol$",
             "^gpt-6-astra$"
           ],
@@ -2475,7 +2515,7 @@
       "keepGlossariesPrompt": "Translate the text but keep placeholders like {{xxx}} in their original positions. ",
       "proModel": "gemini-3-flash-preview",
       "model": "gemini-2.5-flash",
-      "models": "gemini-3.8-flash|gemini-3.6-flash|gemini-3.5-flash-lite|gemini-3.1-flash-lite|gemini-3.1-pro-preview|gemini-3-flash-preview|gemini-2.5-flash|gemini-2.5-flash-lite|gemini-2.5-pro",
+      "models": "gemini-3.8-flash|gemini-3.6-flash|gemini-3.5-flash-lite|gemini-4-hydrogen|gemini-4-neon|gemini-4-argon|gemini-4-carbon|gemini-3.1-flash-lite|gemini-3.1-pro-preview|gemini-3-flash-preview|gemini-2.5-flash-lite",
       "visible": true,
       "placeholderDelimiters": [
         "{",
@@ -2676,7 +2716,11 @@
         },
         {
           "models": [
-            "gemini-3.8-flash"
+            "gemini-3.8-flash",
+            "gemini-4-hydrogen",
+            "gemini-4-neon",
+            "gemini-4-argon",
+            "gemini-4-carbon"
           ],
           "bodyConfigs": {
             "generationConfig": {
@@ -2734,7 +2778,7 @@
       "extends": "ai",
       "baseUrlApiPath": "/messages",
       "model": "claude-haiku-4-5",
-      "models": "claude-haiku-5-5|claude-sonnet-5-5|claude-opus-5-5|claude-fable-5-1|claude-fable-5|claude-opus-5|claude-opus-4-8|claude-sonnet-5|claude-opus-4-6|claude-sonnet-4-6|claude-opus-4-5|claude-sonnet-4-5|claude-haiku-4-5",
+      "models": "claude-haiku-5-5|claude-sonnet-5-5|claude-opus-5-5|claude-fable-5-2|claude-fable-5-1|claude-fable-5|claude-opus-5|claude-opus-4-8|claude-sonnet-5|claude-opus-4-6|claude-sonnet-4-6|claude-opus-4-5|claude-haiku-4-5",
       "placeholderDelimiters": [
         "{{",
         "}}",
@@ -2765,6 +2809,7 @@
       "modelsOverrides": [
         {
           "models": [
+            "^claude-fable-5-2$",
             "claude-fable-5-1",
             "claude-fable-5",
             "claude-opus-5",
@@ -2831,7 +2876,7 @@
       "enableRichGlossaries": false,
       "provider": "pro",
       "model": "gpt-6-luna",
-      "models": "gpt-6-luna|gpt-6.1-sol|gpt-6-sol|gpt-6-astra|gpt-5.6|gpt-5.6-sol|gpt-5.6-terra|gpt-5.6-luna|gpt-5.5|gpt-5.4|gpt-5.4-mini|gpt-5.4-nano|gpt-5.4-pro|gpt-5.3-codex|gpt-5.2|gpt-5.1|gpt-5-chat-latest|gpt-5|gpt-5-mini|gpt-5-nano|gpt-4.1-mini|gpt-4.1|gpt-4.1-nano",
+      "models": "gpt-6-luna|gpt-6.1-terra|gpt-6.2-sol|gpt-6.1-sol|gpt-6-sol|gpt-6-astra|gpt-5.6|gpt-5.6-sol|gpt-5.6-terra|gpt-5.6-luna|gpt-5.5|gpt-5.4|gpt-5.4-mini|gpt-5.4-nano|gpt-5.4-pro|gpt-5.3-codex|gpt-5.2|gpt-5.1|gpt-5-chat-latest|gpt-5|gpt-5-mini|gpt-5-nano|gpt-4.1-mini|gpt-4.1|gpt-4.1-nano",
       "proModel": "gpt-5.6-luna",
       "langOverrides.add": [
         {
@@ -3064,7 +3109,7 @@
       "extends": "ai",
       "name": "Qwen",
       "model": "qwen-plus-latest",
-      "models": "qwen3.8-flash|qwen3.7-plus|qwen3.8-max|qwen3.8-27b|qwen3.7-flash|qwen3.7-max|qwen3.7|qwen3.6|qwen3.6-35b-a3b|qwen3.6-flash|qwen3.6-max-preview|qwen3.6-plus|qwen3.5|qwen3.5-122b-a10b|qwen3.5-27b|qwen3.5-35b-a3b|qwen3.5-397b-a17b|qwen3.5-flash|qwen3.5-plus|qwen3|qwen3-14b|qwen3-235b-a22b|qwen3-30b-a3b|qwen3-32b|qwen3-8b|qwen3-max|qwen3-max-preview|qwen2.5|qwen|qwen-flash|qwen-plus|qwen-plus-latest|qwen-turbo",
+      "models": "qwen3.8-flash|qwen3.7-plus|qwen4-max|qwen3.8-max|qwen3.8-27b|qwen3.7-flash|qwen3.7-max|qwen3.7|qwen3.6|qwen3.6-35b-a3b|qwen3.6-flash|qwen3.6-max-preview|qwen3.6-plus|qwen3.5|qwen3.5-122b-a10b|qwen3.5-27b|qwen3.5-35b-a3b|qwen3.5-397b-a17b|qwen3.5-flash|qwen3.5-plus|qwen3|qwen3-14b|qwen3-235b-a22b|qwen3-30b-a3b|qwen3-32b|qwen3-8b|qwen3-max|qwen3-max-preview|qwen2.5|qwen|qwen-flash|qwen-plus|qwen-plus-latest|qwen-turbo",
       "provider": "custom",
       "limit": 10,
       "enableRichTranslate": false,
@@ -3084,7 +3129,7 @@
       "extends": "ai",
       "name": "Kimi",
       "model": "kimi-k2-0711-preview",
-      "models": "kimi-k2.6|kimi-k3",
+      "models": "kimi-k3.1-pro|kimi-k3",
       "provider": "custom",
       "limit": 10,
       "enableRichTranslate": false,
@@ -3111,7 +3156,8 @@
         },
         {
           "models": [
-            "^kimi\\-k3$"
+            "^kimi\\-k3$",
+            "^kimi-k3\\.1-pro$"
           ],
           "bodyConfigs": {
             "reasoning_effort": "low",
@@ -3199,7 +3245,7 @@
     "siliconcloud": {
       "extends": "ai",
       "model": "Qwen/Qwen3-8B",
-      "models": "Qwen/Qwen3.8-27B|zai-org/GLM-5.3-Flash|deepseek-ai/DeepSeek-V4-Flash|deepseek-ai/DeepSeek-V4.1-Flash|zai-org/GLM-5.3|deepseek-ai/DeepSeek-V4-Pro|tencent/Hy4-preview|moonshotai/Kimi-K2.7-Code|Qwen/Qwen3-8B|Qwen/Qwen3-14B|Qwen/Qwen3-32B|Qwen/Qwen3.6-27B|Qwen/Qwen3.6-35B-A3B|Qwen/Qwen3.5-27B|Qwen/Qwen3.5-35B-A3B|Qwen/Qwen3.5-122B-A10B|Qwen/Qwen3.5-397B-A17B|Qwen/Qwen3-30B-A3B-Instruct-2507|Qwen/Qwen2.5-7B-Instruct|Qwen/Qwen2.5-14B-Instruct|Qwen/Qwen2.5-32B-Instruct|Qwen/Qwen2.5-72B-Instruct|THUDM/GLM-4-9B-0414|THUDM/GLM-4-32B-0414|zai-org/GLM-5.2|Pro/zai-org/GLM-5.1|deepseek-ai/DeepSeek-V3.2|Pro/deepseek-ai/DeepSeek-V3.2|deepseek-ai/DeepSeek-V3|Pro/deepseek-ai/DeepSeek-V3|deepseek-ai/DeepSeek-V3.1-Terminus|Pro/deepseek-ai/DeepSeek-V3.1-Terminus|deepseek-ai/DeepSeek-R1|Pro/deepseek-ai/DeepSeek-R1|MiniMaxAI/MiniMax-M2.5|Pro/MiniMaxAI/MiniMax-M2.5|tencent/Hunyuan-MT-7B|tencent/Hunyuan-A13B-Instruct|Pro/moonshotai/Kimi-K2.6|ByteDance-Seed/Seed-OSS-36B-Instruct|inclusionAI/Ling-flash-2.0|inclusionAI/Ling-mini-2.0|meituan-longcat/LongCat-2.0|nex-agi/Nex-N2-Pro|stepfun-ai/Step-3.5-Flash",
+      "models": "Qwen/Qwen3.8-27B|zai-org/GLM-5.3-Flash|deepseek-ai/DeepSeek-V4-Flash|deepseek-ai/DeepSeek-V4.1-Flash|zai-org/GLM-5.3|deepseek-ai/DeepSeek-V4-Pro|moonshotai/Kimi-K2.7-Code|Qwen/Qwen3-8B|Qwen/Qwen3-14B|Qwen/Qwen3-32B|Qwen/Qwen3.6-27B|Qwen/Qwen3.6-35B-A3B|Qwen/Qwen3.5-27B|Qwen/Qwen3.5-35B-A3B|Qwen/Qwen3.5-9B|Qwen/Qwen3.5-4B|Qwen/Qwen3-30B-A3B-Instruct-2507|Qwen/Qwen2.5-7B-Instruct|Qwen/Qwen2.5-14B-Instruct|Qwen/Qwen2.5-32B-Instruct|Qwen/Qwen2.5-72B-Instruct|THUDM/GLM-4-9B-0414|THUDM/GLM-4-32B-0414|zai-org/GLM-5.2|deepseek-ai/DeepSeek-V3.2|Pro/deepseek-ai/DeepSeek-V3.2|deepseek-ai/DeepSeek-V3|Pro/deepseek-ai/DeepSeek-V3|deepseek-ai/DeepSeek-V3.1-Terminus|Pro/deepseek-ai/DeepSeek-V3.1-Terminus|deepseek-ai/DeepSeek-R1|Pro/deepseek-ai/DeepSeek-R1|tencent/Hunyuan-MT-7B|Pro/moonshotai/Kimi-K2.6|ByteDance-Seed/Seed-OSS-36B-Instruct|inclusionAI/Ling-flash-2.0|meituan-longcat/LongCat-2.0",
       "freeModels": [
         "THUDM/GLM-4-9B-0414",
         "Qwen/Qwen3-8B",
@@ -3221,7 +3267,6 @@
         {
           "models": [
             "zai-org/GLM-5.2",
-            "Pro/zai-org/GLM-5.1",
             "deepseek-ai/DeepSeek-V4-Pro",
             "deepseek-ai/DeepSeek-V4-Flash",
             "^deepseek-ai/DeepSeek-V4\\.1-Flash$",
@@ -3234,12 +3279,8 @@
             "Qwen/Qwen3-32B",
             "Qwen/Qwen3.6-35B-A3B",
             "Qwen/Qwen3.6-27B",
-            "tencent/Hunyuan-A13B-Instruct",
-            "zai-org/GLM-4.5V",
             "deepseek-ai/DeepSeek-V3.1-Terminus",
             "Pro/deepseek-ai/DeepSeek-V3.1-Terminus",
-            "Qwen/Qwen3.5-397B-A17B",
-            "Qwen/Qwen3.5-122B-A10B",
             "Qwen/Qwen3.5-35B-A3B",
             "Qwen/Qwen3.5-27B",
             "Qwen/Qwen3.5-9B",
@@ -3446,7 +3487,7 @@
       "extends": "ai",
       "name": "OpenRouter",
       "model": "google/gemini-2.0-flash-001",
-      "models": "anthropic/claude-haiku-5.5|openai/gpt-6-luna|qwen/qwen3.8-flash|deepseek/deepseek-v4.1-flash|google/gemini-3.8-flash|openai/gpt-6.1-sol|anthropic/claude-sonnet-5.5|openai/gpt-4o-mini",
+      "models": "anthropic/claude-haiku-5.5|openai/gpt-6-luna|qwen/qwen3.8-flash|deepseek/deepseek-v4.1-flash|google/gemini-3.8-flash|minimax/minimax-m3.1-flash|google/gemini-4-hydrogen|openai/gpt-6.1-terra|qwen/qwen4-max|z-ai/glm-5.4|openai/gpt-6.2-sol|openai/gpt-6.1-sol|anthropic/claude-sonnet-5.5|openai/gpt-4o-mini",
       "provider": "custom",
       "limit": 5,
       "apiUrl": "https://openrouter.ai/api/v1/chat/completions",
@@ -3463,7 +3504,7 @@
     "zhipu": {
       "extends": "ai",
       "model": "glm-4-flash",
-      "models": "GLM-5.3-Flash|GLM-5.3-FlashX|GLM-5.3|GLM-5.2|GLM-5.1|GLM-5-Turbo|GLM-5|GLM-4.7|GLM-4.6|GLM-4.5|glm-4",
+      "models": "GLM-5.3-Flash|GLM-5.3-FlashX|glm-5.4|GLM-5.3|GLM-5.2|GLM-5.1|GLM-5-Turbo|GLM-5|GLM-4.7|GLM-4.6|GLM-4.5|glm-4",
       "freeModels": [
         "glm-4-flash",
         "glm-4-flash-250414"
@@ -3524,7 +3565,9 @@
             "^GLM-5\\.3$",
             "^GLM-5\\.3-Flash$",
             "^glm\\-5\\.3\\-flashx$",
-            "^GLM\\-5\\.3\\-FlashX$"
+            "^GLM\\-5\\.3\\-FlashX$",
+            "^glm-5\\.4$",
+            "^GLM-5\\.4$"
           ],
           "bodyConfigs": {
             "temperature": 0.01,
@@ -5823,10 +5866,12 @@
         "triggerTypes": []
       },
       "dualUnlock": false,
+      "autoDualUnlock": true,
       "dualUnlockStyle": "-webkit-line-clamp: unset; line-clamp: unset; text-overflow: unset; max-height: none; height: auto; overflow: auto;",
       "dualUnlockMaxDepth": 5
     },
     "selectors": [],
+    "pierceSelectors": [],
     "preWhitespaceDetectedTags": [
       "DIV",
       "SPAN"
@@ -6237,6 +6282,9 @@
       "isPdf": true,
       "isTranslateTitle": false,
       "pageType": "pdfReader",
+      "mixedMode.add": {
+        "autoDualUnlock": false
+      },
       "selectorMatches": [
         "meta[name='immersive-translate-pdf-viewer'][content='true']"
       ],
@@ -6336,6 +6384,9 @@
       "id": "isEbook",
       "isEbook": true,
       "pageType": "ebookReader",
+      "mixedMode.add": {
+        "autoDualUnlock": false
+      },
       "isTranslateTitle": false,
       "urlChangeDelay": 200,
       "selectorMatches": [
@@ -6392,6 +6443,9 @@
     },
     {
       "id": "isEbookBuilder",
+      "mixedMode.add": {
+        "autoDualUnlock": false
+      },
       "matches": [
         "https://*.immersivetranslate.*/ebook/make*",
         "https://*.immersivetranslate.*/ebook/make/*",
@@ -6540,6 +6594,9 @@
         ".original-body"
       ],
       "pageType": "pdfProReader",
+      "mixedMode.add": {
+        "autoDualUnlock": false
+      },
       "excludeSelectors": [
         ".mmd-context-menu",
         ".preview-original-body *",
@@ -6629,6 +6686,9 @@
       "selectorMatches": [
         ".babelR-offline-render"
       ],
+      "mixedMode.add": {
+        "autoDualUnlock": false
+      },
       "excludeSelectors": [
         ".babelR-offline-reflow-container",
         ".babelR-offline-preserve-container"
@@ -6704,6 +6764,9 @@
         "https://*.immersivetranslate.*/*/word*",
         "https://immersivetranslate.com/*/document/word/*"
       ],
+      "mixedMode.add": {
+        "autoDualUnlock": false
+      },
       "excludeSelectors.add": [
         "#imt-navbar *",
         ".preview-original-body *"
@@ -6981,10 +7044,16 @@
       "withAITitleBlockUrls": [
         "^https://x.com/home"
       ],
+      "immediateVisibleOverlaySelectors": [
+        "[data-testid='HoverCard']",
+        "[data-base-ui-portal] > [data-open][data-side][role='presentation'] > [data-open][data-base-ui-focusable]:has(.line-clamp-3[dir=auto])"
+      ],
       "switchTranslateRestart": true,
       "enableRichTranslate": true,
       "additionalStayOriginalSelectors": [
         "[data-testid=\"tweetText\"] a",
+        "[data-navigation-stop] > article > div > div > div[dir='auto'].text-lead.text-primary.whitespace-pre-wrap a[href]",
+        "[data-navigation-stop] > article > div > div > div > div[dir='auto'].text-body.text-primary.whitespace-pre-wrap a[href]",
         "[data-testid='UserDescription'] a",
         "[data-testid='HoverCard'] a",
         "[data-testid='UserCell'] a",
@@ -7012,6 +7081,7 @@
         "[data-testid='HoverCard'] div[dir=auto]",
         "[data-testid='HoverCard'] span[dir=auto]",
         "[data-testid='HoverCard'] [role='dialog'] div[dir=ltr]",
+        "[data-base-ui-portal] > [data-open][data-side][role='presentation'] > [data-open][data-base-ui-focusable] .line-clamp-3[dir=auto]",
         "[data-testid='birdwatch-pivot'] div[dir=ltr]",
         "[data-testid='twitterArticleReadView']",
         "[data-testid='UserCell'] [class='css-1jxf684 r-bcqeeo r-1ttztb7 r-qvutc0 r-poiln3']",
@@ -7071,7 +7141,9 @@
       "likePreSelectors.add_v.[1.11.5]": [
         "[data-testid=tweetText]",
         "[data-testid=tweetText] *",
-        "[data-testid=longformRichTextComponent] .longform-unstyled span[data-text]"
+        "[data-testid=longformRichTextComponent] .longform-unstyled span[data-text]",
+        "[data-navigation-stop] > article > div > div > div[dir='auto'].text-lead.text-primary.whitespace-pre-wrap",
+        "[data-navigation-stop] > article > div > div > div > div[dir='auto'].text-body.text-primary.whitespace-pre-wrap"
       ],
       "preTranslateLimiter.add_v.[1.24.5]": {
         "header.enableTranslate": false
@@ -9107,6 +9179,11 @@
         ".comment-meta",
         ".comment-actions"
       ],
+      "injectedCss": [
+        "@media (min-width: 600px) { html[imt-state='dual'] [class^='feed-'] [class^='mosaic-'] > a[data-kind='note'][data-size='compact'] > [class^='body-']:has(> [class^='quote-'][data-kind='post']) > [class^='noteText-']:has(> .immersive-translate-target-wrapper) { flex: 1 1 0px !important; -webkit-line-clamp: unset !important; clip-path: none !important; } }",
+        "@media (min-width: 600px) { html[imt-state='dual'] [class^='feed-'] [class^='mosaic-'] > a[data-kind='note'][data-size='compact'] > [class^='body-']:has(> [class^='noteText-'] > .immersive-translate-target-wrapper) > [class^='quote-'][data-kind='post'] { flex: 0 1 auto !important; max-block-size: 70px; min-block-size: 0; padding-block: 6px; box-sizing: border-box; overflow: hidden; } }",
+        "@media (min-width: 600px) { html[imt-state='dual'] [class^='feed-'] [class^='mosaic-'] > a[data-kind='note'][data-size='compact'] > [class^='body-']:has(> [class^='noteText-'] > .immersive-translate-target-wrapper) > [class^='quote-'][data-kind='post'] > [class^='quoteBody-'] > [class^='quoteText-'] { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1 !important; overflow: hidden; } }"
+      ],
       "globalStyles": {
         ".reader2-clamp-lines": "max-height: unset; -webkit-line-clamp: unset;",
         "[class*='clamp-']": "max-height: unset; -webkit-line-clamp:unset;",
@@ -10317,7 +10394,7 @@
         "type": "ebutt",
         "hookType": "xhr|fetch",
         "enableHookDownload": true,
-        "subtitleUrlRegExp": "\\.ttml2$",
+        "subtitleUrlRegExp": "^(?:(?:[^:/?#]+:)?//[^/?#]+/|(?!//|[^:/?#]+:))[^?#]*\\.ttml2(?:[?#]|$)",
         "videoSelector": "#dv-web-player video",
         "loadingContainerSelector": "#dv-web-player",
         "quickButtonRule": {
@@ -11020,6 +11097,7 @@
     },
     {
       "id": "tiktok",
+      "id.add_v.[1.36.1]": "tiktok-video",
       "matches": [
         "https://www.tiktok.com/*/video/*",
         "https://www.tiktok.com/*"
@@ -11052,6 +11130,85 @@
           "[data-immersive-translate_rtl] font.immersive-translate-target-wrapper {direction: rtl;}"
         ]
       },
+      "subtitleRule.add_v.[1.36.1]": {
+        "type": "tiktok",
+        "subtitleUrlRegExp": "^https://v\\d+m?-webapp\\.(?:tiktok|tiktokcdn(?:-[a-z0-9]+)?)\\.com(?:/[^?#]*)?/video/tos/",
+        "hookType": "",
+        "videoSelector": "video"
+      },
+      "advanceMergeConfig": [
+        {
+          "condition": "versionNumber>13600 && isMobile==false",
+          "advanceConfig": {
+            "generalRule": {
+              "subtitleRule.add": {
+                "multipleVideoContainerSelector": "[data-e2e='feed-video']:has(video)",
+                "attachRule": {
+                  "maxFontSize": 24,
+                  "appendSelector": "[class*='DivVideoPlayerContainer']:has(video)",
+                  "positionRules": [
+                    {
+                      "urlPattern": [
+                        "www.tiktok.com"
+                      ],
+                      "defaultPosition": "top"
+                    }
+                  ],
+                  "injectedCSS": [
+                    ".imt-caption-window { pointer-events: none; }",
+                    ".imt-caption-window .imt-captions-text { pointer-events: auto; }",
+                    ".imt-caption-window.imt-caption-window-top { top: 64px; }"
+                  ],
+                  "injectedGlobalCSS": [
+                    "[data-e2e='feed-video'] #immersive-translate-caption-window { z-index: 1; }",
+                    "[data-e2e='feed-video']:has(#immersive-translate-caption-window) [class*='DivVideoClosedCaption'] { visibility: hidden !important; }"
+                  ]
+                },
+                "quickButtonRule": {
+                  "appendSelector": "[class*='DivMediaCardOverlayTopActions']:has(> div > [data-e2e='more-menu-icon']), [data-e2e='anchoring-playback-chrome'] [class*='DivControlsGroup']:has(> div > [data-e2e='more-menu-icon'])",
+                  "insertBeforeSelector": "[class*='DivMediaCardOverlayTopActions'] > div:has(> [data-e2e='more-menu-icon']), [data-e2e='anchoring-playback-chrome'] [class*='DivControlsGroup'] > div:has(> [data-e2e='more-menu-icon'])",
+                  "injectedGlobalCSS": "[class*='DivMediaCardOverlayTopActions'] > .immersive-translate-quick-button-container { position: relative; z-index: 2; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 150ms, visibility 150ms; } [class*='DivVideoPlayerContainer']:hover [class*='DivMediaCardOverlayTopActions']:has(> div > [data-e2e='more-menu-icon']) > .immersive-translate-quick-button-container, [class*='DivMediaCardOverlayTopActions']:has(> div > [data-e2e='more-menu-icon'][aria-expanded='true']) > .immersive-translate-quick-button-container { opacity: 1; visibility: visible; pointer-events: auto; }",
+                  "injectCSS": ".imt-quick-subtitle-button, .imt-quick-subtitle-button:hover, .imt-quick-subtitle-button:active { background: transparent; } .imt-quick-subtitle-button { width: 48px; height: 48px; margin: 0; justify-content: center; }"
+                }
+              }
+            }
+          }
+        },
+        {
+          "condition": "versionNumber>13600 && isMobile==true",
+          "advanceConfig": {
+            "generalRule": {
+              "id": "tiktok-video-mobile",
+              "subtitleRule.add": {
+                "attachRule": {
+                  "appendSelector": "[data-e2e='video-slide-active'] [class*='DivPlayerIconContainer']",
+                  "positionRules": [
+                    {
+                      "urlPattern": [
+                        "www.tiktok.com"
+                      ],
+                      "defaultPosition": "top"
+                    }
+                  ],
+                  "injectedCSS": [
+                    ".imt-caption-window { left: 8%; width: 80%; bottom: 110px; pointer-events: none; }",
+                    ".imt-caption-window .imt-captions-text { pointer-events: auto; touch-action: none; }",
+                    ".imt-caption-window.imt-caption-window-top { top: 72px; width: min(80%, calc(92% - 48px - max(12px, env(safe-area-inset-right)))); }"
+                  ],
+                  "injectedGlobalCSS": [
+                    "[data-e2e='video-slide-active'] #immersive-translate-caption-window { z-index: 1; }"
+                  ]
+                },
+                "quickButtonRule": {
+                  "appendSelector": "div:has(> #tiktok-webapp-mobile-player-container)",
+                  "injectedGlobalCSS": "div:has(> #tiktok-webapp-mobile-player-container) > .immersive-translate-quick-button-container { position: absolute; top: 10px; right: max(12px, env(safe-area-inset-right)); z-index: 13; } div:has(> #tiktok-webapp-mobile-player-container):has(> [class*='DivHeaderContainer'] > a[class*='StyledLinkSearch']) > .immersive-translate-quick-button-container { top: 0; right: max(56px, env(safe-area-inset-right)); --imt-tiktok-button-width: clamp(24px, calc(50vw - 128px), 44px); }",
+                  "injectCSS": ".imt-quick-subtitle-button, .imt-quick-subtitle-button:hover, .imt-quick-subtitle-button:active { background: transparent; } .imt-quick-subtitle-button { width: var(--imt-tiktok-button-width, 44px); height: 44px; margin: 0; justify-content: center; } .imt-quick-subtitle-button .logo { display: block; width: 20px; height: 20px; } .imt-quick-subtitle-button .logo > svg { display: block; width: 100%; height: 100%; }"
+                }
+              }
+            }
+          }
+        }
+      ],
       "additionalExcludeSelectors.remove": [
         ".notranslate",
         "[translate=no]"
@@ -12524,6 +12681,44 @@
           "injectedGlobalCSS": [
             "#bilibili-player .bpx-player-video-area:has(#immersive-translate-caption-window) .bpx-player-subtitle-wrap { visibility: hidden !important; }"
           ]
+        }
+      }
+    },
+    {
+      "id": "bilibili-mobile",
+      "matches": "m.bilibili.com/video/*",
+      "subtitleRule.add": {
+        "type": "general",
+        "videoSelector": ".m-video-player .gsl-area video",
+        "subtitleUrlRegExp": "aisubtitle.hdslb.com/bfs",
+        "generalSetting": {
+          "itemsPath": "body",
+          "textKey": "content",
+          "startKey": "from",
+          "endKey": "to"
+        },
+        "attachRule": {
+          "appendSelector": ".m-video-player .gsl-area",
+          "injectedCSS": [
+            ":host { z-index: 1; }"
+          ]
+        },
+        "quickButtonRule": {
+          "appendSelector": ".m-video-player .gsl-control-right",
+          "insertBeforeSelector": ".m-video-player .gsl-control-right > .gsl-btn-vol",
+          "injectCSS": ".imt-quick-subtitle-button { width: 44px; height: 44px; margin: 0; justify-content: center; } .imt-quick-subtitle-button .logo svg { width: 20px; height: 20px; }"
+        }
+      },
+      "subtitleRule.add_v.[1.35.1]": {
+        "type": "bilibili"
+      },
+      "subtitleRule.add_v.[1.36.1]": {
+        "aiSubtitle": {
+          "enable": true,
+          "urlRegex": [
+            "^https://m\\.bilibili\\.com/video/(?:BV[0-9A-Za-z]+|av[0-9]+)/?(?:[?#]|$)"
+          ],
+          "maxDurationHours": 4
         }
       }
     },
@@ -16906,6 +17101,50 @@
           ],
           "injectedCSS": [
             ".imt-caption-window {width: 90%;}"
+          ]
+        }
+      }
+    },
+    {
+      "id": "linkedin-learning",
+      "matches": "www.linkedin.com/learning/*",
+      "excludeSelectors.add": [
+        ".vjs-text-track-display"
+      ],
+      "mutationExcludeSelectors.add": [
+        ".vjs-text-track-display *"
+      ],
+      "injectedCss.add": [
+        ".linked-area *,.e2049567 {max-height: unset !important;-webkit-line-clamp:unset;}"
+      ],
+      "mutationConfig.add": {
+        "paragraphStableWindow": false
+      },
+      "subtitleRule.add": {
+        "type": "multi_attach_vtt",
+        "isInject": true,
+        "hookType": "",
+        "multiSetting": {
+          "trackSource": "videojs"
+        },
+        "translationOnlyPattern": [
+          "www.linkedin.com/learning/*"
+        ],
+        "subtitleUrlRegExp": "^https://(?:dms\\.licdn\\.com|www\\.linkedin\\.com)/[^?#]*(?:video-captions-webvtt|ambry/\\?x-li-ambry-ep=)",
+        "videoSelector": ":is(.classroom-layout__media, .top-card__video) .video-js video",
+        "quickButtonRule": {
+          "appendSelector": ":is(.classroom-layout__media, .top-card__video) .video-js .vjs-control-bar",
+          "insertBeforeSelector": ".vjs-captions-menu-toggle, .vjs-captions-toggle"
+        },
+        "attachRule": {
+          "appendSelector": ":is(.classroom-layout__media, .top-card__video) .video-js",
+          "injectedGlobalCSS": [
+            ":is(.classroom-layout__media, .top-card__video) .video-js:has(> #immersive-translate-caption-window[data-imt-caption-ready]) .vjs-text-track-display { display: none !important; }"
+          ],
+          "injectedCSS": [
+            ".imt-caption-container { z-index: 1; }",
+            ".imt-caption-window { width: 90%; }",
+            ".imt-captions-text:not(:has(.source-cue)) .loading-text { display: none; }"
           ]
         }
       }
@@ -23844,6 +24083,6 @@
       "isTransformPreTagNewLine": true
     }
   ],
-  "buildinConfigUpdatedAt": "2026-12-02T06:26:51.666Z",
-  "latestVersion": "1.35.4"
+  "buildinConfigUpdatedAt": "2026-12-02T10:04:21.104Z",
+  "latestVersion": "1.36.1"
 }
