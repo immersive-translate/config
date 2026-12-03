@@ -18481,6 +18481,7 @@
       "id": "player.vimeo",
       "matches": [
         "https://player.vimeo.com/video/*",
+        "https://embed.vhx.tv/videos/*",
         "www.physeo.com"
       ],
       "selectorMatches": [
@@ -18525,7 +18526,7 @@
           "injectCSS.add_v.[1.32.3]": ".imt-quick-subtitle-button {margin: 0 6px; font-size: 12px;} .logo,.logo svg { height: 18px !important; width: 18px !important;}"
         },
         "attachRule": {
-          "appendSelector": "#player,.vp-video",
+          "appendSelector": ":is(.player:has(> .vp-player-ui-overlays .vp-captions),#player,.vp-video)",
           "injectedGlobalCSS": [
             ".vp-captions { display: none !important; }"
           ]
@@ -24026,6 +24027,6 @@
       "isTransformPreTagNewLine": true
     }
   ],
-  "buildinConfigUpdatedAt": "2026-12-03T11:03:52.443Z",
+  "buildinConfigUpdatedAt": "2026-12-03T11:26:48.080Z",
   "latestVersion": "1.36.1"
 }
