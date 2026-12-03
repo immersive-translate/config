@@ -4169,13 +4169,13 @@
     },
     "zhipu-max": {
       "extends": "zhipu-base",
-      "name": "GLM-5.2",
+      "name": "GLM-5.4",
       "group": "max",
       "type": "zhipu-pro",
       "provider": "pro",
       "visible": true,
       "model": "glm-5.2",
-      "proModel": "glm-5.2",
+      "proModel": "glm-5.4",
       "aiBatch": {
         "itemsPerRequest": 4,
         "itemsPerRequestForSubtitle": 4
@@ -24026,6 +24026,6 @@
       "isTransformPreTagNewLine": true
     }
   ],
-  "buildinConfigUpdatedAt": "2026-12-03T09:28:32.080Z",
+  "buildinConfigUpdatedAt": "2026-12-03T11:03:52.443Z",
   "latestVersion": "1.36.1"
 }
