@@ -19960,12 +19960,21 @@
       "subtitleRule.add": {
         "type": "webvtt",
         "hookType": "xhr",
-        "subtitleUrlRegExp": "\\.vtt",
+        "subtitleUrlRegExp": "/[^/?#]+_st_[^/?#]+\\.vtt(?:[?#]|$)",
         "videoPlayerSelector": "video",
         "loadingContainerSelector": ".avp-player",
         "quickButtonRule": {
           "appendSelector": ".avp-controls > .avp-controls__right",
           "insertBeforeSelector": ".avp-language"
+        },
+        "attachRule": {
+          "appendSelector": ".avp-player",
+          "injectedGlobalCSS": [
+            ".avp-player .vjs-text-track-display { display: none !important; }"
+          ],
+          "injectedCSS": [
+            ".imt-caption-window { bottom: max(12%, 5rem); }"
+          ]
         }
       }
     },
@@ -24083,6 +24092,6 @@
       "isTransformPreTagNewLine": true
     }
   ],
-  "buildinConfigUpdatedAt": "2026-12-02T10:10:49.000Z",
+  "buildinConfigUpdatedAt": "2026-12-03T03:09:38.728Z",
   "latestVersion": "1.36.1"
 }
