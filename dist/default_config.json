@@ -7217,7 +7217,7 @@
       ],
       "richMoreWordPercent": "0.5",
       "subtitleRule.add_v.[1.17.3]": {
-        "multipleVideoContainerSelector": "[data-testid=\"videoComponent\"]",
+        "multipleVideoContainerSelector": ":is([data-testid='videoComponent'], div.relative.isolate:has(> video):has(button[class~='lg:hidden']):has(button[class~='max-lg:hidden']):not([data-testid='videoComponent'] *))",
         "quickButtonRule": {
           "appendSelector": "button[aria-label=\"Video Settings\"],button[aria-label=\"视频设置\"]<-parent<-parent<-parent",
           "insertBeforeSelector": "button[aria-label=\"Video Settings\"],button[aria-label=\"视频设置\"]<-parent<-parent",
@@ -7276,6 +7276,11 @@
             "injectCSS": ".imt-quick-subtitle-button { margin: 0 6px !important; } .imt-quick-subtitle-pop-content { transform: translateY(calc(65%)) !important; right: 35px;  } .logo,.logo svg { height: 24px !important; width: 24px !important;}, .logo svg { margin-top: 2px !important; } .imt-quick-subtitle-ai-subtitle-tip {transform: unset !important; right: 35px; top: 0} ",
             "injectCSS.add_v.[1.32.3]": ".imt-quick-subtitle-button { margin: 0 6px !important; } .logo,.logo svg { height: 24px !important; width: 24px !important;}, .logo svg { margin-top: 2px !important; } .imt-quick-subtitle-ai-subtitle-tip {transform: unset !important; right: 35px; top: 0} ",
             "injectedGlobalCSS": "[data-testid=\"videoComponent\"] [style*=\"will-change: opacity\"]:has(#immersive-translatequick-button), [data-testid=\"videoComponent\"] [style*=\"will-change:opacity\"]:has(#immersive-translatequick-button) { will-change: auto !important; }"
+          },
+          {
+            "appendSelector": ":scope:not([data-testid='videoComponent']) > video<-parent",
+            "dismissOtherPlayerMenus": false,
+            "injectCSS": ":host { position: absolute !important; top: 12px !important; inset-inline-end: 12px !important; z-index: 2 !important; } .imt-quick-subtitle-button { width: 36px; height: 36px; margin: 0; justify-content: center; } .imt-quick-subtitle-ai-subtitle-tip { top: calc(100% + 6px); bottom: auto; right: auto; inset-inline-end: 0; transform: none; }"
           }
         ]
       },
@@ -24065,6 +24070,6 @@
       "isTransformPreTagNewLine": true
     }
   ],
-  "buildinConfigUpdatedAt": "2026-12-04T10:25:39.529Z",
+  "buildinConfigUpdatedAt": "2026-12-04T10:57:24.904Z",
   "latestVersion": "1.36.1"
 }
