@@ -23184,10 +23184,42 @@
       }
     },
     {
+      "id": "megaplay",
+      "matches": "megaplay.buzz",
+      "excludeSelectors.add": [
+        ".jw-wrapper"
+      ],
+      "mutationExcludeSelectors.add": [
+        ".jw-wrapper *"
+      ],
+      "selectionTranslation": {
+        "enable": false
+      },
+      "mainFrameMinTextCount": 0,
+      "mainFrameMinWordCount": 0,
+      "domCheckTimeout": 1,
+      "subtitleRule.add": {
+        "type": "subsrt",
+        "hookType": "fetch|xhr",
+        "subtitleUrlRegExp": "^(?!(?:[^?#]*/)?thumbnails\\.vtt(?:[?#]|$)).*\\.vtt",
+        "quickButtonRule": {
+          "appendSelector": ".jw-button-container",
+          "insertBeforeSelector": ".jw-icon-cc",
+          "ccEnableSelector": ".jw-icon-cc"
+        },
+        "attachRule": {
+          "appendSelector": ".jw-wrapper",
+          "injectedGlobalCSS": ".jw-wrapper:has(> #immersive-translate-caption-window) .jw-text-track-display { display: none !important; }",
+          "injectedCSS": [
+            ".imt-caption-window {width: 90%;}"
+          ]
+        }
+      }
+    },
+    {
       "id": "common-vtt-jw",
       "matches": [
         "*.rottentomatoes.com",
-        "megaplay.buzz",
         "www.brighttalk.com"
       ],
       "excludeSelectors.add": [
@@ -24033,6 +24065,6 @@
       "isTransformPreTagNewLine": true
     }
   ],
-  "buildinConfigUpdatedAt": "2026-12-04T09:17:22.401Z",
+  "buildinConfigUpdatedAt": "2026-12-04T10:25:39.529Z",
   "latestVersion": "1.36.1"
 }
