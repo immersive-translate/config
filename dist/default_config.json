@@ -10331,8 +10331,14 @@
         "subtitleUrlRegExp": "^(?:(?:[^:/?#]+:)?//[^/?#]+/|(?!//|[^:/?#]+:))[^?#]*\\.ttml2(?:[?#]|$)",
         "videoSelector": "#dv-web-player video",
         "loadingContainerSelector": "#dv-web-player",
+        "quickButtonRules": [
+          {
+            "appendSelector": "[class*=\"infobar-container\"] > div > div:nth-child(3)"
+          }
+        ],
         "quickButtonRule": {
-          "appendSelector": "[class*=\"infobar-container\"] > div > div:nth-child(3)"
+          "appendSelector": "#dv-web-player .atvwebplayersdk-player-container",
+          "injectedGlobalCSS": "#dv-web-player .atvwebplayersdk-player-container > .immersive-translate-quick-button-container { position: absolute; top: max(12px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right)); z-index: 10; pointer-events: auto; }"
         },
         "injectedCss": [
           "#immersive-translate-quick-button-container,.immersive-translate-quick-button-container { display: inline-block; }"
@@ -24027,6 +24033,6 @@
       "isTransformPreTagNewLine": true
     }
   ],
-  "buildinConfigUpdatedAt": "2026-12-03T11:26:48.080Z",
+  "buildinConfigUpdatedAt": "2026-12-04T09:17:22.401Z",
   "latestVersion": "1.36.1"
 }
