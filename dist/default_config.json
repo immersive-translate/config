@@ -7272,9 +7272,9 @@
             "injectedGlobalCSS": "[data-testid=\"videoComponent\"] [style*=\"will-change: opacity\"]:has(#immersive-translatequick-button), [data-testid=\"videoComponent\"] [style*=\"will-change:opacity\"]:has(#immersive-translatequick-button) { will-change: auto !important; }"
           },
           {
-            "appendSelector": ":scope:not([data-testid='videoComponent']) > video<-parent",
+            "appendSelector": ":scope:not([data-testid='videoComponent']) [class~='group/controls'] .justify-between > .shrink-0.items-center",
             "dismissOtherPlayerMenus": false,
-            "injectCSS": ":host { position: absolute !important; top: 12px !important; inset-inline-end: 12px !important; z-index: 2 !important; } .imt-quick-subtitle-button { width: 36px; height: 36px; margin: 0; justify-content: center; } .imt-quick-subtitle-ai-subtitle-tip { top: calc(100% + 6px); bottom: auto; right: auto; inset-inline-end: 0; transform: none; }"
+            "injectCSS": ":host { display: block !important; } .imt-quick-subtitle-button { width: 36px; height: 36px; margin: 0; justify-content: center; } .logo, .logo svg { width: 18px !important; height: 18px !important; } .imt-quick-subtitle-ai-subtitle-tip { transform: none; }"
           }
         ]
       },
@@ -24065,6 +24065,6 @@
       "isTransformPreTagNewLine": true
     }
   ],
-  "buildinConfigUpdatedAt": "2026-12-08T09:36:25.550Z",
+  "buildinConfigUpdatedAt": "2026-12-08T09:46:06.969Z",
   "latestVersion": "1.36.1"
 }
