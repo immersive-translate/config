@@ -17,7 +17,7 @@
   },
   "isPreview": false,
   "useOnlineOptions": false,
-  "settingsPageVariant": "legacy",
+  "settingsPageVariant": "modern",
   "enableMachineTranslateTerms": false,
   "termsDomainWithSelf": false,
   "disableOpenUpgradePage": false,
@@ -1233,12 +1233,6 @@
   "forceApplyFreeModel": null,
   "enableFreeModelMode": false,
   "advanceMergeConfig": [
-    {
-      "condition": "platform==userscript || abTagNumber<7",
-      "advanceConfig": {
-        "settingsPageVariant": "modern"
-      }
-    },
     {
       "condition": "isCNPlugin==true",
       "advanceConfig": {
@@ -24070,6 +24064,6 @@
       "isTransformPreTagNewLine": true
     }
   ],
-  "buildinConfigUpdatedAt": "2026-12-04T10:57:24.904Z",
+  "buildinConfigUpdatedAt": "2026-12-08T02:52:09.596Z",
   "latestVersion": "1.36.1"
 }
