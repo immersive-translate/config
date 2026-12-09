@@ -80,6 +80,7 @@
     "AO3": {
       "enable": false,
       "enableAIContext": true,
+      "glossaryId": "ao3",
       "matches": [
         "https://archiveofourown.org/*",
         "https://isnull.info/*",
@@ -6942,6 +6943,7 @@
     },
     {
       "id": "twitter",
+      "restoreFloatBallOnRemoval": true,
       "matches": [
         "twitter.com",
         "mobile.twitter.com",
@@ -7976,6 +7978,7 @@
         ".new-feed-onboarding-notice",
         "article section[aria-label='card content'] > div > div > div  > div:nth-child(2)",
         ".js-notice h2, .js-notice p",
+        "html:has(> head > meta[name='route-pattern'][content='/']) body.logged-in #dashboard .news react-partial h2[class^='title___']",
         ".TimelineItem-body a span, .TimelineItem-body a div, .TimelineItem-body form span, .TimelineItem-body form div",
         "[role=\"navigation\"] p",
         "[data-testid=\"commit-row-item\"] h4",
@@ -7989,6 +7992,8 @@
         "[data-testid=\"listitem-title-link\"]",
         "#repo-content-turbo-frame p",
         "#repo-content-turbo-frame h4",
+        "main div[class^='QuickSetupBox-module_'][class$='_QuickSetup'] > div[class^='QuickSetupBox-module_'][class*='_Header'] > :is(h3, p)",
+        "main div[class^='QuickSetupBox-module_'][class$='_QuickSetup'] div[class^='GitCommandsBlock-module_'][class$='_CommandRow'] > h3",
         "[aria-label=\"card content\"] .flex-column > div:nth-child(2)",
         "[class*=TitleHeader]",
         ".bpDald",
@@ -18520,6 +18525,7 @@
         "videoPlayerSelector": "video",
         "allowHideModeTextTrack": true,
         "loadingContainerSelector": ".vp-telecine",
+        "multipleVideoContainerSelector": ".player,#player",
         "loadingStyle": "bottom: unset; top: 5%; font-size: 12px;",
         "injectedCss": [
           "#immersive-translateQuickButton {visibility: inherit!important;}",
@@ -18535,7 +18541,7 @@
         "attachRule": {
           "appendSelector": ":is(.player:has(> .vp-player-ui-overlays .vp-captions),#player,.vp-video)",
           "injectedGlobalCSS": [
-            ".vp-captions { display: none !important; }"
+            ":is(.player,#player,.vp-video):has(> #immersive-translate-caption-window) .vp-captions { display: none !important; }"
           ]
         },
         "rtlInjectedCss": [
@@ -24067,6 +24073,6 @@
       "isTransformPreTagNewLine": true
     }
   ],
-  "buildinConfigUpdatedAt": "2026-12-09T09:50:24.407Z",
-  "latestVersion": "1.36.1"
+  "buildinConfigUpdatedAt": "2026-12-09T10:30:01.838Z",
+  "latestVersion": "1.36.2"
 }
