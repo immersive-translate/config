@@ -23391,7 +23391,8 @@
         "academy.dair.ai",
         "cloudnestra.com",
         "maven.com",
-        "www.peacocktv.com"
+        "www.peacocktv.com",
+        "www.lookmovie2.to"
       ],
       "subtitleRule.add": {
         "type": "subsrt",
@@ -24066,6 +24067,6 @@
       "isTransformPreTagNewLine": true
     }
   ],
-  "buildinConfigUpdatedAt": "2026-12-08T12:20:25.890Z",
+  "buildinConfigUpdatedAt": "2026-12-09T07:17:59.978Z",
   "latestVersion": "1.36.1"
 }
