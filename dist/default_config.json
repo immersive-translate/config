@@ -18861,7 +18861,13 @@
         "hookType": "fetch",
         "subtitleUrlRegExp": "iplayer/subtitles/.*.xml",
         "loadingContainerSelector": ".player__container",
-        "appendSelector": "smp-toucan-player->smp-video-layout->smp-subtitles",
+        "videoSelector": "smp-toucan-player->smp-playback->video#smpVideoElement",
+        "multipleVideoContainerSelector": ".player:has(> .player__container)",
+        "attachRule": {
+          "appendSelector": "smp-toucan-player->smp-video-layout->.video_layout_outer_container",
+          "injectedGlobalCSSContainer": "smp-toucan-player->smp-video-layout->.video_layout_outer_container",
+          "injectedGlobalCSS": "smp-subtitles { display: none !important; }"
+        },
         "enableHookDownload": true,
         "quickButtonRule": {
           "appendSelector": ".player__container",
@@ -24073,6 +24079,6 @@
       "isTransformPreTagNewLine": true
     }
   ],
-  "buildinConfigUpdatedAt": "2026-12-09T10:24:58.000Z",
+  "buildinConfigUpdatedAt": "2026-12-10T15:59:30.588Z",
   "latestVersion": "1.36.2"
 }
