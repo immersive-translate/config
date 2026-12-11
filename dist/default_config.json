@@ -797,6 +797,7 @@
     "https://immersivetranslate.com/leaving/?url=https%3A%2F%2Fm.fanfox.net[Fanfox H5][chrome,safari,imtAndroid,imtIOSNew,other]"
   ],
   "supportedVideoSubtitleSites": [
+    "https://immersivetranslate.com/leaving/?url=https%3A%2F%2Fscrimba.com[Scrimba]",
     "https://immersivetranslate.com/leaving/?url=https%3A%2F%2Fwww.youtube.com[YouTube]",
     "https://immersivetranslate.com/leaving/?url=https%3A%2F%2Ftv.youtube.com[TV YouTube]",
     "https://immersivetranslate.com/leaving/?url=https%3A%2F%2Fwww.youtubekids.com[YouTube Kids]",
@@ -1262,6 +1263,16 @@
       "condition": "abTagNumber<5",
       "advanceConfig": {
         "useInlinePopupMembershipPrompt": true
+      }
+    },
+    {
+      "condition": "isMobile==false && (platform==chrome || platform==firefox || platform==safari) && abTagNumber<7",
+      "advanceConfig": {
+        "generalRule": {
+          "mixedMode.add": {
+            "autoDualUnlock": false
+          }
+        }
       }
     },
     {
@@ -11955,8 +11966,14 @@
         "._akbu",
         "[role=list]",
         ".copyable-text",
-        ".quoted-mention"
+        ".quoted-mention",
+        "#pane-side [data-testid=\"chat-list\"] [data-testid=\"cell-frame-secondary\"] [data-testid=\"last-msg-status\"] > span[dir]:not([aria-hidden=\"true\"], [aria-hidden=\"true\"] *)"
       ],
+      "mixedMode.add": {
+        "translationOnlySelectors": [
+          "#pane-side [data-testid=\"chat-list\"] [data-testid=\"cell-frame-secondary\"] [data-testid=\"last-msg-status\"] > span[dir]:not([aria-hidden=\"true\"], [aria-hidden=\"true\"] *)"
+        ]
+      },
       "wrapperPrefix": "\n",
       "wrapperSuffix": "<br/>",
       "additionalExcludeSelectors.add": [
@@ -16842,6 +16859,23 @@
     {
       "id": "scrimba",
       "matches": "scrimba.com",
+      "stayOriginalSelectors.add": [
+        "ide-clip-captions"
+      ],
+      "subtitleRule.add": {
+        "type": "scrimba",
+        "isInject": false,
+        "videoSelector": "scrim-view",
+        "quickButtonRule": {
+          "appendSelector": "scrim-view scrim-play-controls .end",
+          "insertBeforeSelector": "scrim-play-controls .caption-toggle",
+          "ccEnableSelector": ".caption-toggle"
+        },
+        "injectedCss": [
+          "scrim-view .immersive-translate-scrimba-caption {position:absolute; z-index:311; left:50%; transform:translateX(-50%); width:max-content; max-width:90%; box-sizing:border-box; text-align:center; pointer-events:none; color:white; background:rgba(0,0,0,.8); border-radius:6px; font-family:system-ui,sans-serif; font-weight:500; line-height:1.35;}",
+          "scrim-view .immersive-translate-scrimba-caption > div {padding:.2em .65em;}"
+        ]
+      },
       "injectedCss": [
         "[class*='trunc'] {-webkit-line-clamp: unset !important;}",
         ".tile {overflow: scroll;}"
@@ -24102,6 +24136,6 @@
       "isTransformPreTagNewLine": true
     }
   ],
-  "buildinConfigUpdatedAt": "2026-12-11T08:31:38.076Z",
-  "latestVersion": "1.36.2"
+  "buildinConfigUpdatedAt": "2026-12-11T10:41:19.149Z",
+  "latestVersion": "1.36.3"
 }
