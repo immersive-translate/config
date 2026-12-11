@@ -1011,7 +1011,8 @@
     "https://immersivetranslate.com/leaving/?url=https%3A%2F%2Fkeats.kcl.ac.uk[Kaltura]",
     "https://immersivetranslate.com/leaving/?url=https%3A%2F%2Fwww.nvidia.com[Nvidia.com]",
     "https://immersivetranslate.com/leaving/?url=https%3A%2F%2Fgem.cbc.ca[Gem CBC]",
-    "https://immersivetranslate.com/leaving/?url=https%3A%2F%2Flearn.learn.nvidia.com[Learn.learn.nvidia.com]"
+    "https://immersivetranslate.com/leaving/?url=https%3A%2F%2Flearn.learn.nvidia.com[Learn.learn.nvidia.com]",
+    "https://ramp.com[Ramp.com]"
   ],
   "isShowContextMenu": true,
   "enableInputTranslation": true,
@@ -22568,6 +22569,26 @@
       }
     },
     {
+      "id": "ramp-com",
+      "matches": [
+        "ramp.com"
+      ],
+      "subtitleRule.add": {
+        "type": "general",
+        "hookType": "fetch",
+        "subtitleUrlRegExp": "^https://fast\\.wistia\\.net/embed/captions/[a-z0-9]+\\.json(?:[?]|$)",
+        "videoPlayerSelector": "[role=\"dialog\"] wistia-player -> .w-video-wrapper > video",
+        "loadingContainerSelector": "[role=\"dialog\"] wistia-player",
+        "generalSetting": {
+          "captionsPath": "captions",
+          "itemsPath": "hash.lines",
+          "textKey": "text",
+          "startKey": "start",
+          "endKey": "end"
+        }
+      }
+    },
+    {
       "id": "barotem",
       "matches": "www.barotem.com",
       "injectedCss.add": [
@@ -24081,6 +24102,6 @@
       "isTransformPreTagNewLine": true
     }
   ],
-  "buildinConfigUpdatedAt": "2026-12-11T03:33:35.497Z",
+  "buildinConfigUpdatedAt": "2026-12-11T08:31:38.076Z",
   "latestVersion": "1.36.2"
 }
