@@ -1226,9 +1226,9 @@
     "openai-max",
     "claude-max",
     "gemini-max",
-    "qwen-max",
     "kimi-max",
     "zhipu-max",
+    "qwen-max",
     "mimo"
   ],
   "forceApplyFreeModel": null,
@@ -1484,7 +1484,8 @@
           "gemini-max",
           "kimi-max",
           "claude-max",
-          "zhipu-max"
+          "zhipu-max",
+          "qwen-max"
         ]
       }
     },
@@ -1543,7 +1544,8 @@
           "gemini-max",
           "kimi-max",
           "claude-max",
-          "zhipu-max"
+          "zhipu-max",
+          "qwen-max"
         ]
       }
     },
@@ -4115,13 +4117,13 @@
     "qwen-max": {
       "extends": "qwen",
       "maxOutputTokens": 4096,
-      "name": "Qwen Max",
+      "name": "Qwen4-Max",
       "provider": "pro",
       "type": "custom-ai",
       "visible": true,
       "limit": 5,
-      "model": "qwen3-max-preview",
-      "proModel": "qwen3-max-preview",
+      "model": "qwen4-max",
+      "proModel": "qwen4-max",
       "concurrencyLimit": 50,
       "defaultVisible": true,
       "group": "max",
@@ -4133,7 +4135,7 @@
     },
     "qwen-max.add_v.[1.21.5]": {
       "type": "qwen",
-      "disabledAt": "2025-01-01"
+      "disabledAt": ""
     },
     "kimi-max": {
       "extends": "kimi",
@@ -24079,6 +24081,6 @@
       "isTransformPreTagNewLine": true
     }
   ],
-  "buildinConfigUpdatedAt": "2026-12-10T15:59:30.588Z",
+  "buildinConfigUpdatedAt": "2026-12-11T03:33:35.497Z",
   "latestVersion": "1.36.2"
 }
