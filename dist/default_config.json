@@ -20861,6 +20861,7 @@
         "urlFetchType": "canvasArgs",
         "imageSelectors": [
           "[class*=\"_page_container\"] img",
+          "[class*=\"_page_container\"] canvas[data]",
           "[class*=\"imageViewerRender\"] canvas[data]",
           ".area-main img",
           "#main li>img",
@@ -24136,6 +24137,6 @@
       "isTransformPreTagNewLine": true
     }
   ],
-  "buildinConfigUpdatedAt": "2026-12-12T14:43:02.000Z",
+  "buildinConfigUpdatedAt": "2026-12-13T07:08:36.446Z",
   "latestVersion": "1.36.4"
 }
