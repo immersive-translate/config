@@ -1013,7 +1013,8 @@
     "https://immersivetranslate.com/leaving/?url=https%3A%2F%2Fwww.nvidia.com[Nvidia.com]",
     "https://immersivetranslate.com/leaving/?url=https%3A%2F%2Fgem.cbc.ca[Gem CBC]",
     "https://immersivetranslate.com/leaving/?url=https%3A%2F%2Flearn.learn.nvidia.com[Learn.learn.nvidia.com]",
-    "https://ramp.com[Ramp.com]"
+    "https://ramp.com[Ramp.com]",
+    "https://www.deeplearning.ai[Deeplearning.ai]"
   ],
   "isShowContextMenu": true,
   "enableInputTranslation": true,
@@ -23456,6 +23457,25 @@
       }
     },
     {
+      "id": "deeplearning-www",
+      "matches": [
+        "www.deeplearning.ai"
+      ],
+      "subtitleRule.add": {
+        "type": "text_track_dynamic",
+        "videoPlayerSelector": ".media-container video",
+        "loadingContainerSelector": ".media-container",
+        "attachRule": {
+          "appendSelector": ".media-container"
+        },
+        "quickButtonRule": {
+          "appendSelector": ".media-container .video-controls-primary",
+          "insertBeforeSelector": ".video-controls-captions-button",
+          "ccEnableSelector": ".video-controls-captions-button[aria-label='Enable captions']"
+        }
+      }
+    },
+    {
       "id": "common-vtt",
       "matches": [
         "academy.dair.ai",
@@ -24137,6 +24157,6 @@
       "isTransformPreTagNewLine": true
     }
   ],
-  "buildinConfigUpdatedAt": "2026-12-13T07:08:36.446Z",
+  "buildinConfigUpdatedAt": "2026-12-13T08:40:13.022Z",
   "latestVersion": "1.36.4"
 }
