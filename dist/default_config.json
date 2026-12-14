@@ -6999,6 +6999,7 @@
         "[data-testid=\"tweetText\"] a",
         "[data-navigation-stop] > article > div > div > div[dir='auto'].text-lead.text-primary.whitespace-pre-wrap a[href]",
         "[data-navigation-stop] > article > div > div > div > div[dir='auto'].text-body.text-primary.whitespace-pre-wrap a[href]",
+        "[data-navigation-stop] > article > article > div > div > div > div[dir='auto'].text-body.text-primary.whitespace-pre-wrap a[href]",
         "[data-slot='embedded-tweet-frame'] article div[dir='auto'].text-body.text-primary.whitespace-pre-wrap a[href]",
         "[data-testid='UserDescription'] a",
         "[data-testid='HoverCard'] a",
@@ -7049,6 +7050,7 @@
         "article h1,article .x-article-body",
         "[data-navigation-stop] > article > div > div > div[dir='auto'].text-lead.text-primary.whitespace-pre-wrap",
         "[data-navigation-stop] > article > div > div > div > div[dir='auto'].text-body.text-primary.whitespace-pre-wrap",
+        "[data-navigation-stop] > article > article > div > div > div > div[dir='auto'].text-body.text-primary.whitespace-pre-wrap",
         "[data-slot='embedded-tweet-frame'] article div[dir='auto'].text-body.text-primary.whitespace-pre-wrap"
       ],
       "additionalExcludeSelectors.add": [
@@ -7091,6 +7093,7 @@
         "[data-testid=longformRichTextComponent] .longform-unstyled span[data-text]",
         "[data-navigation-stop] > article > div > div > div[dir='auto'].text-lead.text-primary.whitespace-pre-wrap",
         "[data-navigation-stop] > article > div > div > div > div[dir='auto'].text-body.text-primary.whitespace-pre-wrap",
+        "[data-navigation-stop] > article > article > div > div > div > div[dir='auto'].text-body.text-primary.whitespace-pre-wrap",
         "[data-slot='embedded-tweet-frame'] article div[dir='auto'].text-body.text-primary.whitespace-pre-wrap"
       ],
       "preTranslateLimiter.add_v.[1.24.5]": {
@@ -24154,6 +24157,6 @@
       "isTransformPreTagNewLine": true
     }
   ],
-  "buildinConfigUpdatedAt": "2026-12-14T03:26:52.350Z",
+  "buildinConfigUpdatedAt": "2026-12-14T04:30:45.075Z",
   "latestVersion": "1.36.4"
 }
