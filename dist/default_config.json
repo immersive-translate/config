@@ -11967,14 +11967,8 @@
         "._akbu",
         "[role=list]",
         ".copyable-text",
-        ".quoted-mention",
-        "#pane-side [data-testid=\"chat-list\"] [data-testid=\"cell-frame-secondary\"] [data-testid=\"last-msg-status\"] > span[dir]:not([aria-hidden=\"true\"], [aria-hidden=\"true\"] *)"
+        ".quoted-mention"
       ],
-      "mixedMode.add": {
-        "translationOnlySelectors": [
-          "#pane-side [data-testid=\"chat-list\"] [data-testid=\"cell-frame-secondary\"] [data-testid=\"last-msg-status\"] > span[dir]:not([aria-hidden=\"true\"], [aria-hidden=\"true\"] *)"
-        ]
-      },
       "wrapperPrefix": "\n",
       "wrapperSuffix": "<br/>",
       "additionalExcludeSelectors.add": [
@@ -24157,6 +24151,6 @@
       "isTransformPreTagNewLine": true
     }
   ],
-  "buildinConfigUpdatedAt": "2026-12-13T08:40:13.022Z",
+  "buildinConfigUpdatedAt": "2026-12-14T03:10:40.708Z",
   "latestVersion": "1.36.4"
 }
