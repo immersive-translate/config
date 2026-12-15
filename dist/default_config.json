@@ -23589,7 +23589,14 @@
         "detail.1688.com",
         "herdr.dev",
         "sysu.bohrium.com",
-        "impeccable.style"
+        "impeccable.style",
+        "www.world.blackdesertm.com",
+        "outlook.cloud.microsoft",
+        "aws.amazon.com/cn/lambda/getting-started/*",
+        "10420.sv05.novelgame.jp",
+        "www.spacex.com/launches/*",
+        "web.zhcxkj.com",
+        "post.alibaba.com/product/publish.htm*"
       ],
       "excludeMatches": [
         "https://followin.io/*"
@@ -23633,7 +23640,8 @@
         "[translate=no]"
       ],
       "mixedMode.add": {
-        "dualUnlock": true
+        "dualUnlock": true,
+        "autoDualUnlock": true
       }
     },
     {
@@ -24184,6 +24192,6 @@
       "isTransformPreTagNewLine": true
     }
   ],
-  "buildinConfigUpdatedAt": "2026-12-15T10:39:11.933Z",
+  "buildinConfigUpdatedAt": "2026-12-15T15:13:28.479Z",
   "latestVersion": "1.36.5"
 }
