@@ -14035,7 +14035,8 @@
         "enable": true,
         "type": "manga",
         "imageSelectors": [
-          ".post__thumbnail figure img"
+          ".post__thumbnail figure img",
+          "[class*='_imageList_'] a[class*='_imageLink_'] > img"
         ],
         "intersectionRootMargin": "0px 0px 200% 0px"
       },
@@ -14674,6 +14675,8 @@
           ".r-page-img[src*='jpg']",
           ".image-container img",
           ".m18-reading img[src*=jpg]",
+          ".ip-reader-pages > div > img",
+          ".container-reader-chapter .iv-card img.image-vertical",
           "#readerarea img.ts-main-image",
           "img#fimg",
           ".readImg img",
@@ -15421,7 +15424,8 @@
         "imageSelectors": [
           "#page-wrapper img",
           ".reader__page img.reader-img",
-          ".swiper-slide-active .reader-img"
+          ".swiper-slide-active .reader-img",
+          ".reader-page img.reader-page__image"
         ],
         "inValidSrcRegex": [
           "data:,"
@@ -15611,7 +15615,8 @@
         "enable": true,
         "type": "manga",
         "imageSelectors": [
-          ".page-chapter img"
+          ".page-chapter img",
+          ".mt-pages .mt-page img"
         ],
         "loadingSelectors": [
           "div"
@@ -16088,7 +16093,8 @@
         "enable": true,
         "type": "manga",
         "imageSelectors": [
-          ".page-break img"
+          ".page-break img",
+          ".reader-content figure.reader-image img"
         ],
         "injectedCss": ".imt-image-status {top:10%!important;}",
         "platforms": [
@@ -21487,6 +21493,7 @@
           "div[role='region'] img[data-index]",
           "#viewer img[data-index]",
           ".event_detail_top img",
+          "article > div > figure > img:only-child[src^='https://active.ridicdn.net/ridibooks_event/']",
           "img.wv-sio22q"
         ],
         "mangaRefreshSelectors": [
@@ -24157,6 +24164,6 @@
       "isTransformPreTagNewLine": true
     }
   ],
-  "buildinConfigUpdatedAt": "2026-12-14T04:30:45.075Z",
+  "buildinConfigUpdatedAt": "2026-12-15T03:24:31.472Z",
   "latestVersion": "1.36.4"
 }
