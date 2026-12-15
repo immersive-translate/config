@@ -5378,6 +5378,7 @@
     "aiRule": {},
     "subtitleRule": {
       "id": "",
+      "enableVttAnnotations": true,
       "defaultFallbackServices": [
         "bing",
         "google"
@@ -24183,6 +24184,6 @@
       "isTransformPreTagNewLine": true
     }
   ],
-  "buildinConfigUpdatedAt": "2026-12-15T09:07:37.425Z",
-  "latestVersion": "1.36.4"
+  "buildinConfigUpdatedAt": "2026-12-15T10:13:42.929Z",
+  "latestVersion": "1.36.5"
 }
