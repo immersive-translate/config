@@ -47,7 +47,7 @@
     "enabled": true
   },
   "tagsVersion": "1",
-  "dynamicI18nVersion": "6",
+  "dynamicI18nVersion": "7",
   "sensitiveConfig": {
     "telemetry": true,
     "sensitiveMode": "close",
@@ -180,7 +180,7 @@
     "enabled": false,
     "maxSubscriptionAgeMonths": 1,
     "minActiveDays": 1,
-    "daysBeforeExpiry": 5
+    "daysBeforeExpiry": 14
   },
   "loginAiQuotaGift": {
     "enabled": false,
@@ -1324,7 +1324,7 @@
       }
     },
     {
-      "condition": "abTagNumber<2",
+      "condition": "abTagNumber<8",
       "advanceConfig": {
         "subscriptionRenewal.add": {
           "enabled": true
@@ -24164,6 +24164,6 @@
       "isTransformPreTagNewLine": true
     }
   ],
-  "buildinConfigUpdatedAt": "2026-12-15T03:24:31.472Z",
+  "buildinConfigUpdatedAt": "2026-12-15T08:43:53.147Z",
   "latestVersion": "1.36.4"
 }
