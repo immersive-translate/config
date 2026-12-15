@@ -2960,7 +2960,7 @@
       "enableRichTranslate": false,
       "dualEnableRichTranslate": false,
       "translationEnableRichTranslate": true,
-      "proModel": "deepseek-v4.1-flash-1017",
+      "proModel": "DeepSeek-V4.1-Flash-1214",
       "enableFallback": true,
       "proLimit": 10,
       "requestTimeout": 200000,
@@ -3850,7 +3850,7 @@
       "group": "pro",
       "extends": "deepseek",
       "model": "DeepSeek-V4.1-Flash",
-      "proModel": "deepseek-v4.1-flash-1017",
+      "proModel": "DeepSeek-V4.1-Flash-1214",
       "concurrencyLimit": 100,
       "provider": "pro",
       "visible": true,
@@ -24184,6 +24184,6 @@
       "isTransformPreTagNewLine": true
     }
   ],
-  "buildinConfigUpdatedAt": "2026-12-15T10:07:58.000Z",
+  "buildinConfigUpdatedAt": "2026-12-15T10:39:11.933Z",
   "latestVersion": "1.36.5"
 }
