@@ -15355,6 +15355,24 @@
       }
     },
     {
+      "id": "shonenjumpplus-episode",
+      "matches": "shonenjumpplus.com/episode/*",
+      "imageRule.add": {
+        "enable": true,
+        "type": "manga",
+        "opImageType": "append",
+        "imageSelectors": [
+          ".js-page-area canvas.js-page-image:not(.imt-img)",
+          "img.page-image.js-page-image",
+          ".link-slot img:not(.imt-img)"
+        ],
+        "loadingSelectors": [
+          ".js-page-area"
+        ],
+        "loadingStyle": "z-index: 9999;"
+      }
+    },
+    {
       "id": "shonenjumpplus",
       "matches": [
         "shonenjumpplus.com",
@@ -21352,7 +21370,8 @@
         ],
         "type": "manga",
         "imageSelectors": [
-          "#list-imga img"
+          "#list-imga img",
+          ".reader-pages > figure.reader-page > img.reader-image"
         ]
       }
     },
@@ -24164,6 +24183,6 @@
       "isTransformPreTagNewLine": true
     }
   ],
-  "buildinConfigUpdatedAt": "2026-12-15T08:43:53.147Z",
+  "buildinConfigUpdatedAt": "2026-12-15T09:07:37.425Z",
   "latestVersion": "1.36.4"
 }
