@@ -14340,6 +14340,24 @@
       }
     },
     {
+      "id": "comix-li",
+      "matches": "comix.li",
+      "imageRule.add": {
+        "enable": true,
+        "type": "manga",
+        "imageSelectors": [
+          ".rpage-page > img.rpage-page__img"
+        ],
+        "platforms": [
+          "other",
+          "chrome",
+          "imtIOSNew",
+          "imtAndroid",
+          "safari"
+        ]
+      }
+    },
+    {
       "id": "h-comic-canvas",
       "matches": [
         "www.sukima.me",
@@ -20987,6 +21005,7 @@
         "manwadb.cc",
         "manwadb.xyz",
         "manwath.cc",
+        "www.manwacs.cc",
         "manwa.me",
         "manwa*.*"
       ],
@@ -24192,6 +24211,6 @@
       "isTransformPreTagNewLine": true
     }
   ],
-  "buildinConfigUpdatedAt": "2026-12-16T04:01:05.627Z",
+  "buildinConfigUpdatedAt": "2026-12-16T10:45:04.839Z",
   "latestVersion": "1.36.5"
 }
