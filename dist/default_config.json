@@ -1267,7 +1267,7 @@
       }
     },
     {
-      "condition": "isMobile==false && (platform==chrome || platform==firefox || platform==safari) && abTagNumber<7",
+      "condition": "isMobile==false && (platform==chrome || platform==firefox || platform==safari) && abTagNumber<5",
       "advanceConfig": {
         "generalRule": {
           "mixedMode.add": {
@@ -24192,6 +24192,6 @@
       "isTransformPreTagNewLine": true
     }
   ],
-  "buildinConfigUpdatedAt": "2026-12-15T15:13:28.479Z",
+  "buildinConfigUpdatedAt": "2026-12-16T04:01:05.627Z",
   "latestVersion": "1.36.5"
 }
