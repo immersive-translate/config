@@ -8439,6 +8439,8 @@
       "injectedCss": [
         ".immersive-translate-target-wrapper img { width: 16px; height: 16px }",
         ".shortsLockupViewModelHostMetadataTitle,h4.compact-media-item-headline {max-height:unset !important;line-clamp:unset !important;overflow:unset !important;-webkit-line-clamp:unset !important;}",
+        "yt-video-metadata-view-model h2.ytVideoMetadataViewModelTitle:has(.immersive-translate-target-wrapper:not([data-imt-deferred-display])) {max-height:none!important;white-space:normal!important;overflow-wrap:anywhere;mask-image:none!important;}",
+        "yt-video-metadata-view-model h2.ytVideoMetadataViewModelTitle:has(.immersive-translate-target-wrapper:not([data-imt-deferred-display])) .ytAttributedStringWhiteSpaceNoWrap {white-space:normal!important;}",
         ".comment-text {max-height:unset;}",
         ".details,.subhead,.video-card-title,.media-item-headline {max-height:unset!important;-webkit-line-clamp:unset!important;}",
         "truncated-text-content {max-height: unset !important;}"
@@ -24226,6 +24228,6 @@
       "isTransformPreTagNewLine": true
     }
   ],
-  "buildinConfigUpdatedAt": "2026-12-16T11:55:13.475Z",
+  "buildinConfigUpdatedAt": "2026-12-16T13:23:51.200Z",
   "latestVersion": "1.36.5"
 }
