@@ -7235,7 +7235,7 @@
       ],
       "richMoreWordPercent": "0.5",
       "subtitleRule.add_v.[1.17.3]": {
-        "multipleVideoContainerSelector": ":is([data-testid='videoComponent'], div.relative.isolate:has(> video):has(button[class~='lg:hidden']):has(button[class~='max-lg:hidden']):not([data-testid='videoComponent'] *))",
+        "multipleVideoContainerSelector": ":is([data-testid='videoComponent'], div.relative.isolate:has(> video):is(:has(button[class~='lg:hidden']):has(button[class~='max-lg:hidden']), :has([class~='group/controls'] .justify-between > .grow.items-center)):not([data-testid='videoComponent'] *))",
         "quickButtonRule": {
           "appendSelector": "button[aria-label=\"Video Settings\"],button[aria-label=\"视频设置\"]<-parent<-parent<-parent",
           "insertBeforeSelector": "button[aria-label=\"Video Settings\"],button[aria-label=\"视频设置\"]<-parent<-parent",
@@ -7296,9 +7296,9 @@
             "injectedGlobalCSS": "[data-testid=\"videoComponent\"] [style*=\"will-change: opacity\"]:has(#immersive-translatequick-button), [data-testid=\"videoComponent\"] [style*=\"will-change:opacity\"]:has(#immersive-translatequick-button) { will-change: auto !important; }"
           },
           {
-            "appendSelector": ":scope:not([data-testid='videoComponent']) [class~='group/controls'] .justify-between > .shrink-0.items-center",
+            "appendSelector": ":scope:not([data-testid='videoComponent']) [class~='group/controls'] :is(.justify-between > .shrink-0.items-center, .justify-between:has(> .grow.items-center):not(:has(> .shrink-0.items-center)))",
             "dismissOtherPlayerMenus": false,
-            "injectCSS": ":host { display: block !important; } .imt-quick-subtitle-button { width: 36px; height: 36px; margin: 0; justify-content: center; } .logo, .logo svg { width: 18px !important; height: 18px !important; } .imt-quick-subtitle-ai-subtitle-tip { transform: none; }"
+            "injectCSS": ":host { display: block !important; pointer-events: inherit !important; } .imt-quick-subtitle-button { width: 36px; height: 36px; margin: 0; justify-content: center; } .logo, .logo svg { width: 18px !important; height: 18px !important; } .imt-quick-subtitle-ai-subtitle-tip { transform: none; }"
           }
         ]
       },
@@ -23847,7 +23847,6 @@
         "lists.apache.org",
         "manned.org",
         "bugs.webkit.org",
-        "bugzilla.mozilla.org",
         "scriptbin.works",
         "bugs.gentoo.org",
         "lwn.net/Articles/*",
@@ -23884,6 +23883,22 @@
         "pre.changelog"
       ],
       "isTransformPreTagNewLine": true,
+      "formatKeepColumns": "50%",
+      "longBuildPageLength": 1000,
+      "excludeTags.remove": [
+        "PRE"
+      ],
+      "buildContainerSelectors.add": [
+        "pre"
+      ]
+    },
+    {
+      "id": "bugzillaMozilla",
+      "matches": "bugzilla.mozilla.org",
+      "isTransformPreTagNewLine": true,
+      "likePreSelectors.add": [
+        ".change-set .comment-text:not(:has(*))"
+      ],
       "formatKeepColumns": "50%",
       "longBuildPageLength": 1000,
       "excludeTags.remove": [
@@ -24211,6 +24226,6 @@
       "isTransformPreTagNewLine": true
     }
   ],
-  "buildinConfigUpdatedAt": "2026-12-16T10:45:04.839Z",
+  "buildinConfigUpdatedAt": "2026-12-16T11:55:13.475Z",
   "latestVersion": "1.36.5"
 }
