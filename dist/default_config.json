@@ -16668,8 +16668,11 @@
         "enable": true,
         "type": "manga",
         "imageSelectors": [
-          ".image-container img[loading='lazy']"
+          ".image-container img[loading='lazy']",
+          "[data-testid='viewer-encrypted-image'] > canvas:not(.imt-img)"
         ],
+        "opImageType": "append",
+        "intersectionRootMargin": "0px 0px 100% 0px",
         "platforms": [
           "other",
           "chrome",
@@ -24235,6 +24238,6 @@
       "isTransformPreTagNewLine": true
     }
   ],
-  "buildinConfigUpdatedAt": "2026-12-17T08:05:42.127Z",
+  "buildinConfigUpdatedAt": "2026-12-17T10:32:55.846Z",
   "latestVersion": "1.36.5"
 }
