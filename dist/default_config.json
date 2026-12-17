@@ -15820,7 +15820,11 @@
         "type": "manga",
         "imageSelectors": [
           ".react-swipe-container  canvas[data]",
-          "[role=\"presentation\"] canvas[data]"
+          "[role=\"presentation\"] [style*=\"translate(0px, 0px)\"] canvas[data]",
+          "[role=\"presentation\"]:not(:has([style*=\"transform: translate\"] canvas)) canvas[data]"
+        ],
+        "mangaRefreshSelectors": [
+          "footer .bottom-full .text-right"
         ],
         "opImageType": "append",
         "inValidSrcRegex": [
@@ -24231,6 +24235,6 @@
       "isTransformPreTagNewLine": true
     }
   ],
-  "buildinConfigUpdatedAt": "2026-12-17T07:54:05.605Z",
+  "buildinConfigUpdatedAt": "2026-12-17T08:05:42.127Z",
   "latestVersion": "1.36.5"
 }
