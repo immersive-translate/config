@@ -7097,6 +7097,9 @@
         "[data-navigation-stop] > article > article > div > div > div > div[dir='auto'].text-body.text-primary.whitespace-pre-wrap",
         "[data-slot='embedded-tweet-frame'] article div[dir='auto'].text-body.text-primary.whitespace-pre-wrap"
       ],
+      "preTranslateLimiter.add": {
+        "side.enableTranslate": false
+      },
       "preTranslateLimiter.add_v.[1.24.5]": {
         "header.enableTranslate": false
       },
@@ -24228,6 +24231,6 @@
       "isTransformPreTagNewLine": true
     }
   ],
-  "buildinConfigUpdatedAt": "2026-12-16T13:23:51.200Z",
+  "buildinConfigUpdatedAt": "2026-12-17T07:54:05.605Z",
   "latestVersion": "1.36.5"
 }
