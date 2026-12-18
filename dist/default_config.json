@@ -6959,6 +6959,10 @@
     },
     {
       "id": "twitter",
+      "mixedMode.add": {
+        "dualUnlock": true,
+        "autoDualUnlock": true
+      },
       "restoreFloatBallOnRemoval": true,
       "matches": [
         "twitter.com",
@@ -24320,6 +24324,6 @@
       "isTransformPreTagNewLine": true
     }
   ],
-  "buildinConfigUpdatedAt": "2026-12-18T09:09:44.349Z",
+  "buildinConfigUpdatedAt": "2026-12-18T11:46:35.380Z",
   "latestVersion": "1.36.5"
 }
