@@ -1267,7 +1267,7 @@
       }
     },
     {
-      "condition": "isMobile==false && (platform==chrome || platform==firefox || platform==safari) && abTagNumber<5",
+      "condition": "isMobile==false && (platform==chrome || platform==firefox || platform==safari) && abTagNumber<3",
       "advanceConfig": {
         "generalRule": {
           "mixedMode.add": {
@@ -23627,7 +23627,8 @@
         "10420.sv05.novelgame.jp",
         "www.spacex.com/launches/*",
         "web.zhcxkj.com",
-        "post.alibaba.com/product/publish.htm*"
+        "post.alibaba.com/product/publish.htm*",
+        "x.com"
       ],
       "excludeMatches": [
         "https://followin.io/*"
@@ -24238,6 +24239,6 @@
       "isTransformPreTagNewLine": true
     }
   ],
-  "buildinConfigUpdatedAt": "2026-12-17T10:32:55.846Z",
+  "buildinConfigUpdatedAt": "2026-12-18T03:18:25.189Z",
   "latestVersion": "1.36.5"
 }
