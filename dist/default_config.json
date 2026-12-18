@@ -21495,6 +21495,87 @@
       }
     },
     {
+      "id": "renta",
+      "matches": "renta.papy.co.jp/read/*",
+      "imageRule.add": {
+        "enable": true,
+        "type": "manga",
+        "imageSelectors": [
+          "#viewWrap > #center .imgWrap > canvas.canvas[data-num]:not(.imt-img)"
+        ],
+        "mangaRefreshSelectors": [
+          "#navNow"
+        ],
+        "opImageType": "append",
+        "loadingSelectors": [
+          "#center .imgWrap"
+        ],
+        "injectedCss": "#viewWrap .imgWrap:has(> canvas:not(.imt-img) + canvas:not(.imt-img)) { display: grid !important; grid-template-columns: repeat(2, auto); justify-content: center; } #viewWrap .imgWrap > canvas { grid-area: 1 / 2; } #viewWrap .imgWrap > canvas:is([data-num$='1'],[data-num$='3'],[data-num$='5'],[data-num$='7'],[data-num$='9']) { grid-column: 1; } #viewWrap .imgWrap:has(> canvas:not(.imt-img) + canvas:not(.imt-img)) > canvas:not(.imt-img) { display: block !important; } #viewWrap .imgWrap > canvas.imt-img { pointer-events: none; z-index: 1; }",
+        "intersectionRootMargin": "0px",
+        "platforms": [
+          "other",
+          "chrome",
+          "imtIOSNew",
+          "safari",
+          "imtAndroid"
+        ]
+      }
+    },
+    {
+      "id": "honto",
+      "matches": "bs.web-viewer.honto.jp/*/clipstudioreader_hybrid/index.php*",
+      "imageRule.add": {
+        "enable": true,
+        "type": "manga",
+        "imageSelectors": [
+          "#screen_layer > canvas:first-child:not(.imt-img)"
+        ],
+        "mangaRefreshSelectors": [
+          "#menu_nombre_current"
+        ],
+        "opImageType": "append",
+        "loadingSelectors": [
+          "#screen_layer"
+        ],
+        "intersectionRootMargin": "0px",
+        "platforms": [
+          "other",
+          "chrome",
+          "imtIOSNew",
+          "safari",
+          "imtAndroid"
+        ]
+      }
+    },
+    {
+      "id": "takecomic",
+      "matches": "takecomic.jp/episodes/*",
+      "imageRule.add": {
+        "enable": true,
+        "type": "manga",
+        "imageSelectors": [
+          "#xCVPages .mode-rendered .-cv-page-canvas > canvas:not(.imt-img)"
+        ],
+        "mangaRefreshSelectors": [
+          "#sliderTooltip"
+        ],
+        "urlFetchType": "img",
+        "opImageType": "append",
+        "loadingSelectors": [
+          ".-cv-page-canvas"
+        ],
+        "injectedCss": "#xCVPages .-cv-page-canvas > canvas:not(.imt-img):only-of-type { display: block !important; }",
+        "intersectionRootMargin": "0px",
+        "platforms": [
+          "other",
+          "chrome",
+          "imtIOSNew",
+          "safari",
+          "imtAndroid"
+        ]
+      }
+    },
+    {
       "id": "beltoon",
       "matches": "www.beltoon.jp/viewer/*",
       "imageRule.add": {
@@ -24239,6 +24320,6 @@
       "isTransformPreTagNewLine": true
     }
   ],
-  "buildinConfigUpdatedAt": "2026-12-18T03:18:25.189Z",
+  "buildinConfigUpdatedAt": "2026-12-18T09:09:44.349Z",
   "latestVersion": "1.36.5"
 }
