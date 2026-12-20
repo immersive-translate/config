@@ -1267,16 +1267,6 @@
       }
     },
     {
-      "condition": "isMobile==false && (platform==chrome || platform==firefox || platform==safari) && abTagNumber<3",
-      "advanceConfig": {
-        "generalRule": {
-          "mixedMode.add": {
-            "autoDualUnlock": false
-          }
-        }
-      }
-    },
-    {
       "condition": "abTagNumber<2",
       "advanceConfig": {
         "translationServices.add": {
@@ -24324,6 +24314,6 @@
       "isTransformPreTagNewLine": true
     }
   ],
-  "buildinConfigUpdatedAt": "2026-12-18T11:46:35.380Z",
+  "buildinConfigUpdatedAt": "2026-12-20T16:10:37.691Z",
   "latestVersion": "1.36.5"
 }
