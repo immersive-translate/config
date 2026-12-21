@@ -13000,6 +13000,15 @@
       ]
     },
     {
+      "id": "iceberg.apache.org",
+      "matches": "https://iceberg.apache.org/",
+      "selectors": [
+        "article",
+        ".md-sidebar__inner",
+        ".md-container[data-md-component] > section :is(h2,h3,h4,p)"
+      ]
+    },
+    {
       "id": "mkdocs-material",
       "selectorMatches": [
         ".md-container[data-md-component]"
@@ -24314,6 +24323,6 @@
       "isTransformPreTagNewLine": true
     }
   ],
-  "buildinConfigUpdatedAt": "2026-12-20T16:10:37.691Z",
+  "buildinConfigUpdatedAt": "2026-12-21T03:14:02.966Z",
   "latestVersion": "1.36.5"
 }
