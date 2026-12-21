@@ -22543,13 +22543,16 @@
       ]
     },
     {
-      "id": "disableAutoHeight",
+      "id": "intercom",
       "matches": [
         "app.intercom.com"
       ],
-      "mixedMode.add": {
-        "enable": false
-      }
+      "excludeSelectors.add": [
+        ".inbox2__conversation-list-sidebar a[data-conversation-id] .line-clamp-1.break-all.font-semibold"
+      ],
+      "injectedCss.add": [
+        ".inbox2__conversation-list-sidebar a[data-conversation-id] .break-all > .line-clamp-1 { word-break: normal; overflow-wrap: anywhere; }"
+      ]
     },
     {
       "id": "ru-sites",
@@ -24332,6 +24335,6 @@
       "isTransformPreTagNewLine": true
     }
   ],
-  "buildinConfigUpdatedAt": "2026-12-21T08:36:27.265Z",
+  "buildinConfigUpdatedAt": "2026-12-21T12:34:26.882Z",
   "latestVersion": "1.36.5"
 }
