@@ -7013,6 +7013,8 @@
       "blockMinWordCount": 0,
       "selectors": [
         "[data-testid='tweetText']",
+        "aside section:has(a[href^='/i/trending/'] .line-clamp-2) h2",
+        "aside a[href^='/i/trending/'] .line-clamp-2",
         "[data-testid='tweet'] [class='css-175oi2r r-13awgt0 r-eqz5dr r-iphfwy r-3o4zer r-ttdzmv']",
         "[data-testid='tweet'] .css-175oi2r span",
         "[data-testid='card.layoutSmall.detail'] > div:nth-child(2)",
@@ -7074,6 +7076,7 @@
         "[data-testid=\"tweetText\"] div.r-6koalj"
       ],
       "injectedCss.add": [
+        "aside a[href^='/i/trending/'] .line-clamp-2:has(.immersive-translate-target-wrapper) {-webkit-line-clamp: unset!important;}",
         "[data-testid='card.layoutLarge.detail'] > div:nth-child(2) {-webkit-line-clamp: unset!important;}",
         "[data-testid='card.layoutSmall.detail'] > div:nth-child(2) {-webkit-line-clamp: unset!important;}",
         "[data-testid='tweetText'],[style*='-webkit-line-clamp'] {-webkit-line-clamp: unset!important;}",
@@ -7092,7 +7095,13 @@
         "[data-slot='embedded-tweet-frame'] article div[dir='auto'].text-body.text-primary.whitespace-pre-wrap"
       ],
       "preTranslateLimiter.add": {
-        "side.enableTranslate": false
+        "side.enableTranslate": false,
+        "side.selectors": [
+          "nav",
+          "#sidenav",
+          "aside:not(:has(a[href^='/i/trending/'] .line-clamp-2))",
+          "aside section:not(:has(a[href^='/i/trending/'] .line-clamp-2))"
+        ]
       },
       "preTranslateLimiter.add_v.[1.24.5]": {
         "header.enableTranslate": false
@@ -24323,6 +24332,6 @@
       "isTransformPreTagNewLine": true
     }
   ],
-  "buildinConfigUpdatedAt": "2026-12-21T03:14:02.966Z",
+  "buildinConfigUpdatedAt": "2026-12-21T08:36:27.265Z",
   "latestVersion": "1.36.5"
 }
