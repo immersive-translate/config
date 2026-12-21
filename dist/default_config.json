@@ -19927,8 +19927,8 @@
       }
     },
     {
-      "id": "mediadelivery-creators-club",
-      "matches": "https://iframe.mediadelivery.net/embed/320259/*",
+      "id": "mediadelivery-embed",
+      "matches": "iframe.mediadelivery.net/embed/*",
       "excludeSelectors.add": [
         ".plyr__captions",
         "#immersive-translate-caption-window"
@@ -24362,6 +24362,6 @@
       "isTransformPreTagNewLine": true
     }
   ],
-  "buildinConfigUpdatedAt": "2026-12-21T15:38:18.927Z",
+  "buildinConfigUpdatedAt": "2026-12-21T15:57:46.261Z",
   "latestVersion": "1.36.5"
 }
