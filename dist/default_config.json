@@ -7996,6 +7996,7 @@
         ".Layout-sidebar p",
         "div > span.search-match",
         "li.repo-list-item p",
+        ".repos-list-description",
         "#responsive-meta-container p",
         "article p",
         "feed-container article ul li a span",
@@ -24362,6 +24363,6 @@
       "isTransformPreTagNewLine": true
     }
   ],
-  "buildinConfigUpdatedAt": "2026-12-21T15:57:46.261Z",
+  "buildinConfigUpdatedAt": "2026-12-22T08:28:40.758Z",
   "latestVersion": "1.36.5"
 }
