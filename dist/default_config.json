@@ -28,6 +28,8 @@
   "enableSubtitleAutoAdapt": true,
   "enableSubtitleAutoAdaptCheck": true,
   "enableMangaAutoAdapt": true,
+  "enablePresetAutoInstall": true,
+  "enableCustomInteractiveAI": true,
   "enableMangaAutoAdaptCheck": true,
   "subtitleAutoAdaptPromptBlockUrls": [
     "youtube.com",
@@ -581,7 +583,7 @@
     "https://immersivetranslate.com/leaving/?url=https%3A%2F%2Fwww.colamanga.com[COLAMANGA][chrome,firefox,safari,userscript,imtAndroid,imtIOS,imtIOSNew]",
     "https://immersivetranslate.com/leaving/?url=https%3A%2F%2Fwww.ganganonline.com[GANGAN ONLINE][chrome,firefox,safari,userscript,imtAndroid,imtIOS,imtIOSNew]",
     "https://immersivetranslate.com/leaving/?url=https%3A%2F%2Fasuracomic.net[Asura Scans][chrome,firefox,safari,imtIOSNew]",
-    "https://immersivetranslate.com/leaving/?url=https%3A%2F%2Fasurascanz.com[Asura Scans][chrome,safari,imtIOSNew]",
+    "https://immersivetranslate.com/leaving/?url=https%3A%2F%2Fasurascanz.com[Asura Scans][chrome]",
     "https://immersivetranslate.com/leaving/?url=https%3A%2F%2Fallmanga.to[All Manga][chrome,firefox,safari,imtAndroid,imtIOSNew]",
     "https://immersivetranslate.com/leaving/?url=https%3A%2F%2Fmanhwaclan.com[Manhwaclan][chrome,firefox,safari,imtIOSNew]",
     "https://immersivetranslate.com/leaving/?url=https%3A%2F%2Fwww.corocoro.jp[CoroCoro][chrome,firefox,safari,userscript,imtAndroid,imtIOS,imtIOSNew]",
@@ -680,7 +682,7 @@
     "https://immersivetranslate.com/leaving/?url=https%3A%2F%2Fbakamh.com[bakamh.com]",
     "https://immersivetranslate.com/leaving/?url=https%3A%2F%2Fyakshascans.com[yakshascans.com]",
     "https://immersivetranslate.com/leaving/?url=https%3A%2F%2Ftoonclash.com[toonclash.com]",
-    "https://immersivetranslate.com/leaving/?url=https%3A%2F%2Frawdex.net[rawdex.net]",
+    "https://immersivetranslate.com/leaving/?url=https%3A%2F%2Frawdex.net[rawdex.net][chrome]",
     "https://immersivetranslate.com/leaving/?url=https%3A%2F%2Freset-scans.org[reset-scans.org]",
     "https://immersivetranslate.com/leaving/?url=https%3A%2F%2Fcultivationmanhua.com[cultivationmanhua.com]",
     "https://immersivetranslate.com/leaving/?url=https%3A%2F%2Fmanhwaread.com[manhwaread.com]",
@@ -797,6 +799,7 @@
     "https://immersivetranslate.com/leaving/?url=https%3A%2F%2Fm.fanfox.net[Fanfox H5][chrome,safari,imtAndroid,imtIOSNew,other]"
   ],
   "supportedVideoSubtitleSites": [
+    "https://immersivetranslate.com/leaving/?url=https%3A%2F%2Fdrive.google.com[Google Drive]",
     "https://immersivetranslate.com/leaving/?url=https%3A%2F%2Fscrimba.com[Scrimba]",
     "https://immersivetranslate.com/leaving/?url=https%3A%2F%2Fwww.youtube.com[YouTube]",
     "https://immersivetranslate.com/leaving/?url=https%3A%2F%2Ftv.youtube.com[TV YouTube]",
@@ -1961,6 +1964,7 @@
       "translationEnableRichTranslate": true
     },
     "qwen-mt": {
+      "baseUrlApiPath": "/chat/completions",
       "withTerms": false,
       "name": "Qwen MT",
       "model": "qwen-mt-plus",
@@ -3971,8 +3975,6 @@
       "maxTextLengthPerRequest": 7900,
       "preferredProvider": "babelfast",
       "withTerms": true,
-      "enableAIContext": true,
-      "context": "{{summary_context}}\n{{terms_prompt}}",
       "enableFallback": false,
       "unsupportedLanguages": [
         "mn-Mong",
@@ -8540,6 +8542,31 @@
             ".caption-window {display: none;} ",
             "#shorts-player #immersive-translate-caption-window { height: 20%;}",
             ".html5-video-player:not(.ytp-autohide) #immersive-translate-caption-window {bottom: 60px;}"
+          ]
+        }
+      }
+    },
+    {
+      "id": "drive-youtube-embed-caption",
+      "matches": [
+        "https://youtube.googleapis.com/embed/*"
+      ],
+      "mainFrameMinTextCount": 0,
+      "mainFrameMinWordCount": 0,
+      "subtitleRule.add": {
+        "type": "live_attach",
+        "videoPlayerSelector": "#movie_player.html5-video-player:not(:has(.ytp-right-controls))",
+        "videoSelector": "#movie_player.html5-video-player:not(:has(.ytp-right-controls)) video",
+        "loadingContainerSelector": "#movie_player.html5-video-player:not(:has(.ytp-right-controls))",
+        "captionContainerSelector": "#movie_player.html5-video-player:not(:has(.ytp-right-controls)) .ytp-caption-window-container",
+        "captionWindowSelector": ".caption-window",
+        "clearLiveAttachOnEmptyCaption": true,
+        "liveAttachTimeOffsetSeconds": 0,
+        "attachRule": {
+          "appendSelector": "#movie_player.html5-video-player:not(:has(.ytp-right-controls))",
+          "showSupportTips": false,
+          "injectedGlobalCSS": [
+            "#movie_player.html5-video-player:not(:has(.ytp-right-controls)) .ytp-caption-window-container .caption-window { opacity: 0 !important; }"
           ]
         }
       }
@@ -13371,9 +13398,10 @@
         "subtitleUrlRegExp": ".*\\.vtt",
         "hookType": "xhr",
         "enableHookDownload": true,
+        "mergeDownloadSegments": true,
         "quickButtonRule": {
-          "appendSelector": ".sc-m5ts00-1.ejfyrG > div:last-child",
-          "insertBeforeSelector": ".sc-m5ts00-1.ejfyrG > div:last-child > button",
+          "appendSelector": "[role='application'] .controls-container > [class*='_buttonsContainer'] > div:last-child",
+          "insertBeforeSelector": "[role='application'] .controls-container > [class*='_buttonsContainer'] > div:last-child > button:first-of-type",
           "injectCSS": ".label { display: none; } .logo,.logo svg { width: 70%; } .imt-quick-subtitle-button { margin: 0 8px;}"
         }
       },
@@ -14126,7 +14154,6 @@
         "yakshascans.com",
         "topcomicporno.com",
         "toonclash.com",
-        "rawdex.net",
         "reset-scans.org",
         "cultivationmanhua.com",
         "freeonlinehd.site",
@@ -14155,6 +14182,21 @@
           "safari",
           "imtAndroid",
           "imtIOS"
+        ]
+      }
+    },
+    {
+      "id": "rawdex",
+      "matches": "rawdex.net/manga/*/*/*",
+      "imageRule.add_v.[1.36.6]": {
+        "enable": true,
+        "type": "manga",
+        "imageSelectors": [
+          ".rdx-reader-page img"
+        ],
+        "intersectionRootMargin": "0px 0px 200% 0px",
+        "platforms": [
+          "chrome"
         ]
       }
     },
@@ -14876,6 +14918,17 @@
           "firefox",
           "imtIOSNew",
           "safari"
+        ]
+      },
+      "imageRule.add_v.[1.36.6]": {
+        "imageSelectors": [
+          "#readerarea img"
+        ],
+        "inValidSrcRegex": [
+          "^data:image/svg\\+xml[;,]"
+        ],
+        "platforms": [
+          "chrome"
         ]
       }
     },
@@ -16989,6 +17042,7 @@
       "subtitleRule.add": {
         "type": "webvtt",
         "enableHookDownload": true,
+        "mergeDownloadSegments": true,
         "subtitleUrlRegExp": "\\.vtt",
         "injectedCss": [
           "#immersive-translate-quick-button-container,.immersive-translate-quick-button-container {max-height: 60px}"
@@ -19927,6 +19981,7 @@
         "subtitleUrlRegExp": "\\.webvtt$",
         "videoPlayerSelector": "video",
         "enableHookDownload": true,
+        "downloadFromActiveTrack": true,
         "quickButtonRule": {
           "appendSelector": "#player-controls > div",
           "insertBeforeSelector": "button[type=\"settings-button\"]"
@@ -21537,6 +21592,22 @@
           "imtIOSNew",
           "imtAndroid",
           "safari"
+        ]
+      }
+    },
+    {
+      "id": "postype",
+      "matches": "www.postype.com/@*/post/*",
+      "restoreFloatBallOnRemoval": true,
+      "imageRule.add": {
+        "enable": true,
+        "type": "manga",
+        "imageSelectors": [
+          "#post-content figure.photoset a.photo > img"
+        ],
+        "intersectionRootMargin": "0px",
+        "platforms": [
+          "chrome"
         ]
       }
     },
@@ -24369,6 +24440,6 @@
       "isTransformPreTagNewLine": true
     }
   ],
-  "buildinConfigUpdatedAt": "2026-12-22T09:36:00.797Z",
-  "latestVersion": "1.36.5"
+  "buildinConfigUpdatedAt": "2026-12-22T10:54:15.584Z",
+  "latestVersion": "1.36.6"
 }
