@@ -6162,6 +6162,13 @@
       ]
     },
     {
+      "id": "saleshandy",
+      "matches": "https://my.saleshandy.com/v2/leads/people/*",
+      "injectedCss.add": [
+        ".tanstack-table--td[style*='--col-job_title-size'] .v2-lead-text-cell > span { width: 100%; }"
+      ]
+    },
+    {
       "id": "windhawk",
       "matches": "windhawk.net/mods",
       "atomicBlockSelectors.add": [
@@ -24440,6 +24447,6 @@
       "isTransformPreTagNewLine": true
     }
   ],
-  "buildinConfigUpdatedAt": "2026-12-22T10:48:42.000Z",
+  "buildinConfigUpdatedAt": "2026-12-22T12:19:53.386Z",
   "latestVersion": "1.36.6"
 }
