@@ -8658,6 +8658,7 @@
     },
     {
       "id": "youtube",
+      "advanceTransformPreTagNewLine": true,
       "matches": "www.youtube.com",
       "excludeMatches": [
         "https://www.youtube.com/t/terms_paidservice"
@@ -24453,6 +24454,6 @@
       "isTransformPreTagNewLine": true
     }
   ],
-  "buildinConfigUpdatedAt": "2026-12-23T04:18:48.379Z",
+  "buildinConfigUpdatedAt": "2026-12-23T09:36:25.910Z",
   "latestVersion": "1.36.6"
 }
