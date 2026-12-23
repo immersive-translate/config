@@ -8224,6 +8224,9 @@
     {
       "id": "facebook",
       "matches": "*.facebook.com",
+      "mixedMode.add": {
+        "autoDualUnlock": false
+      },
       "excludeMatches": [
         "www.facebook.com/business/*",
         "business.facebook.com/*",
@@ -8278,6 +8281,9 @@
     {
       "id": "facebookBusinessInbox",
       "matches": "business.facebook.com/latest/inbox*",
+      "mixedMode.add": {
+        "autoDualUnlock": false
+      },
       "inputConfig.add": {
         "autoLanguageSelectors": [
           "[data-message-id] > div > div[dir=auto]"
@@ -24447,6 +24453,6 @@
       "isTransformPreTagNewLine": true
     }
   ],
-  "buildinConfigUpdatedAt": "2026-12-22T12:19:53.386Z",
+  "buildinConfigUpdatedAt": "2026-12-23T04:18:48.379Z",
   "latestVersion": "1.36.6"
 }
