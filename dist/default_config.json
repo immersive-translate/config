@@ -6878,7 +6878,10 @@
     },
     {
       "id": "shopee-webchat",
-      "matches": "seller.shopee.*/webchat/*",
+      "matches": [
+        "seller.shopee.*/webchat/*",
+        "seller.shopee.*/new-webchat/*"
+      ],
       "injectedCss.add": [
         ".ReactVirtualized__Grid__innerScrollContainer:has(> div pre) { height: auto !important; max-height: none !important; overflow: visible !important; }",
         ".ReactVirtualized__Grid__innerScrollContainer:has(> div pre) > div { position: relative !important; top: auto !important; height: auto !important; }"
@@ -24454,6 +24457,6 @@
       "isTransformPreTagNewLine": true
     }
   ],
-  "buildinConfigUpdatedAt": "2026-12-23T09:36:25.910Z",
+  "buildinConfigUpdatedAt": "2026-12-23T10:23:39.515Z",
   "latestVersion": "1.36.6"
 }
