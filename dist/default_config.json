@@ -7099,6 +7099,7 @@
         "[data-testid='card.layoutSmall.detail'] > div:nth-child(2) {-webkit-line-clamp: unset!important;}",
         "[data-testid='tweetText'],[style*='-webkit-line-clamp'] {-webkit-line-clamp: unset!important;}",
         "[role=dialog] [style*='webkit-line-clamp'] {-webkit-line-clamp: unset!important;}",
+        "[role=link] :has([data-testid=article-cover-image]) + [data-testid=testCondensedMedia] + [data-testid=tweetText]:not(:has(.immersive-translate-target-wrapper)) {-webkit-line-clamp:5!important;}",
         ".r-h9hxbl{width:unset;}",
         "[aria-label=Grok] [data-testid=ScrollSnap-SwipeableList] [role=presentation] > div > div { max-height: unset !important; }",
         ".css-9pa8cd.imt-img {top: 50%!important;left: 50%!important;transform: translate(-50%, -50%)!important;position:absolute!important;height:unset!important;object-fit: cover !important;}"
@@ -24457,6 +24458,6 @@
       "isTransformPreTagNewLine": true
     }
   ],
-  "buildinConfigUpdatedAt": "2026-12-23T10:23:39.515Z",
+  "buildinConfigUpdatedAt": "2026-12-23T15:17:16.108Z",
   "latestVersion": "1.36.6"
 }
