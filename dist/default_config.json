@@ -22,7 +22,6 @@
   "termsDomainWithSelf": false,
   "disableOpenUpgradePage": false,
   "forceAutoTranslate": false,
-  "popupVariant": "modern",
   "popupMode": "full",
   "useInlinePopupMembershipPrompt": false,
   "enableSubtitleAutoAdapt": true,
@@ -5811,6 +5810,8 @@
       },
       "dualUnlock": false,
       "autoDualUnlock": true,
+      "autoDualUnlockFixedRowProtection": true,
+      "autoDualUnlockFixedRowInsertProtection": true,
       "dualUnlockStyle": "-webkit-line-clamp: unset; line-clamp: unset; text-overflow: unset; max-height: none; height: auto; overflow: auto;",
       "dualUnlockMaxDepth": 5
     },
@@ -7041,6 +7042,7 @@
         "[data-testid='card.layoutLarge.detail'] > div:nth-child(2)",
         "[data-testid='cellInnerDiv'] div[data-testid='UserCell'] > div> div:nth-child(2)",
         "[data-testid='UserDescription']",
+        "main [class*='--profile-avatar-size:'] > div[dir=auto].text-body.text-primary.whitespace-pre-wrap",
         "[data-testid='HoverCard'] div[dir=auto]",
         "[data-testid='HoverCard'] span[dir=auto]",
         "[data-testid='HoverCard'] [role='dialog'] div[dir=ltr]",
@@ -11172,10 +11174,10 @@
           "advanceConfig": {
             "generalRule": {
               "subtitleRule.add": {
-                "multipleVideoContainerSelector": "[data-e2e='feed-video']:has(video)",
+                "multipleVideoContainerSelector": "[data-e2e='feed-video']:has(video), [data-e2e='browse-video']:has(video)",
                 "attachRule": {
                   "maxFontSize": 24,
-                  "appendSelector": "[class*='DivVideoPlayerContainer']:has(video)",
+                  "appendSelector": "[class*='DivVideoPlayerContainer']:has(video), [data-e2e='browse-video']:has(video)",
                   "positionRules": [
                     {
                       "urlPattern": [
@@ -11195,9 +11197,9 @@
                   ]
                 },
                 "quickButtonRule": {
-                  "appendSelector": "[class*='DivMediaCardOverlayTopActions']:has(> div > [data-e2e='more-menu-icon']), [data-e2e='anchoring-playback-chrome'] [class*='DivControlsGroup']:has(> div > [data-e2e='more-menu-icon'])",
-                  "insertBeforeSelector": "[class*='DivMediaCardOverlayTopActions'] > div:has(> [data-e2e='more-menu-icon']), [data-e2e='anchoring-playback-chrome'] [class*='DivControlsGroup'] > div:has(> [data-e2e='more-menu-icon'])",
-                  "injectedGlobalCSS": "[class*='DivMediaCardOverlayTopActions'] > .immersive-translate-quick-button-container { position: relative; z-index: 2; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 150ms, visibility 150ms; } [class*='DivVideoPlayerContainer']:hover [class*='DivMediaCardOverlayTopActions']:has(> div > [data-e2e='more-menu-icon']) > .immersive-translate-quick-button-container, [class*='DivMediaCardOverlayTopActions']:has(> div > [data-e2e='more-menu-icon'][aria-expanded='true']) > .immersive-translate-quick-button-container { opacity: 1; visibility: visible; pointer-events: auto; }",
+                  "appendSelector": "[class*='DivMediaCardOverlayTopActions']:has(> div > [data-e2e='more-menu-icon']), [data-e2e='anchoring-playback-chrome'] [class*='DivControlsGroup']:has(> div > [data-e2e='more-menu-icon']), div:has(> [data-e2e='browse-ellipsis'])",
+                  "insertBeforeSelector": "[class*='DivMediaCardOverlayTopActions'] > div:has(> [data-e2e='more-menu-icon']), [data-e2e='anchoring-playback-chrome'] [class*='DivControlsGroup'] > div:has(> [data-e2e='more-menu-icon']), [data-e2e='browse-ellipsis']",
+                  "injectedGlobalCSS": "[class*='DivMediaCardOverlayTopActions'] > .immersive-translate-quick-button-container { position: relative; z-index: 2; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 150ms, visibility 150ms; } [class*='DivVideoPlayerContainer']:hover [class*='DivMediaCardOverlayTopActions']:has(> div > [data-e2e='more-menu-icon']) > .immersive-translate-quick-button-container, [class*='DivMediaCardOverlayTopActions']:has(> div > [data-e2e='more-menu-icon'][aria-expanded='true']) > .immersive-translate-quick-button-container { opacity: 1; visibility: visible; pointer-events: auto; } div:has(> [data-e2e='browse-ellipsis']) > .immersive-translate-quick-button-container { position: absolute; top: 16px; right: 68px; z-index: 13; }",
                   "injectCSS": ".imt-quick-subtitle-button, .imt-quick-subtitle-button:hover, .imt-quick-subtitle-button:active { background: transparent; } .imt-quick-subtitle-button { width: 48px; height: 48px; margin: 0; justify-content: center; }"
                 }
               }
@@ -14203,6 +14205,21 @@
           "safari",
           "imtAndroid",
           "imtIOS"
+        ]
+      }
+    },
+    {
+      "id": "yaoiscan",
+      "matches": "yaoiscan.com/read/*/chapter-*",
+      "imageRule.add_v.[1.36.7]": {
+        "enable": true,
+        "type": "manga",
+        "imageSelectors": [
+          ".reading-content .page-break img.wp-manga-chapter-img"
+        ],
+        "intersectionRootMargin": "0px 0px 200% 0px",
+        "platforms": [
+          "chrome"
         ]
       }
     },
@@ -24513,6 +24530,6 @@
       "isTransformPreTagNewLine": true
     }
   ],
-  "buildinConfigUpdatedAt": "2026-12-24T10:11:07.774Z",
+  "buildinConfigUpdatedAt": "2026-12-24T11:07:50.092Z",
   "latestVersion": "1.36.6"
 }
