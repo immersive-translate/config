@@ -10033,50 +10033,8 @@
       }
     },
     {
-      "id": "pornhub",
-      "matches": [
-        "*.pornhub.com",
-        "pornhub.com"
-      ],
-      "excludeMatches": [
-        "*.pornhub.com/insights/*",
-        "pornhub.com/insights/*"
-      ],
-      "extraBlockSelectors.add": [
-        ".trendingNow",
-        ".searchItem",
-        ".tagcloud > a"
-      ],
-      "detectParagraphLanguage": true,
-      "wrapperPrefix": "<br/>",
-      "wrapperSuffix": "\n",
-      "globalStyles": {
-        "span.title": "height:unset; max-height:unset;",
-        ".detailedInfo": "max-height:unset;",
-        ".pcVideoListItem": "max-height:unset;",
-        ".wrap": "height:unset;",
-        ".entry-header": "height:unset;",
-        ".entry-title > a": "height:unset;-webkit-line-clamp:unset;"
-      },
-      "darkModeRule": {
-        "element": "html",
-        "selectors": [
-          "[lang]"
-        ]
-      }
-    },
-    {
       "id": "missav",
       "matches": "https://missav.*/*",
-      "globalStyles": {
-        ".truncate": "white-space:unset;",
-        ".overflow-y-hidden": "max-height:unset;overflow-y:unset;"
-      },
-      "excludeSelectors.add": [
-        ".leading-normal",
-        "[class='absolute bottom-1 right-1 rounded-lg px-2 py-1 text-xs text-nord5 bg-gray-800 bg-opacity-75']",
-        "[class='absolute bottom-1 left-1 rounded-lg px-2 py-1 text-xs text-nord5 bg-blue-800 bg-opacity-75']"
-      ],
       "subtitleRule.add": {
         "type": "av2",
         "avSerial": {
@@ -10098,54 +10056,6 @@
           "appendSelector": ".plyr__controls",
           "insertBeforeSelector": "[data-plyr=\"captions\"]"
         }
-      }
-    },
-    {
-      "id": "javbus",
-      "matches": "https://www.javbus.com/*",
-      "globalStyles": {
-        ".photo-info": "height:unset;"
-      },
-      "excludeSelectors": [
-        ".item-tag",
-        "date"
-      ]
-    },
-    {
-      "id": "spankbang",
-      "matches": "https://spankbang.com/*",
-      "globalStyles": {
-        ".video-item > a": "white-space:unset;"
-      },
-      "excludeSelectors": [
-        ".stats",
-        ".thumb"
-      ],
-      "extraBlockSelectors.add": [
-        ".searches > a",
-        ".tag > a",
-        ".extra > a",
-        ".positions > li"
-      ]
-    },
-    {
-      "id": "javdb",
-      "matches": "https://javdb*.com/*",
-      "globalStyles": {
-        ".video-title": "white-space:unset;"
-      },
-      "excludeSelectors": [
-        ".video-number",
-        ".score",
-        ".has-addons"
-      ]
-    },
-    {
-      "id": "jable",
-      "matches": "https://jable.tv/*",
-      "globalStyles": {
-        ".title": "white-space:unset;max-height:unset;",
-        ".img-box > a": "position:relative;"
       }
     },
     {
@@ -10182,32 +10092,12 @@
       "matches": [
         "https://netflav*.com/*"
       ],
-      "globalStyles": {
-        ".grid_title": "max-height:unset;"
-      },
-      "extraBlockSelectors.add": [
-        ".genre_filter_item",
-        "button"
-      ],
       "subtitleRule.add": {
         "type": "av2",
         "avSerial": {
           "type": "selector",
           "selector": ".videodetail_2_field_values",
           "serialAttachIframe": "#iframe-block"
-        }
-      }
-    },
-    {
-      "id": "czechvideo",
-      "matches": "https://czechvideo.co/*",
-      "globalStyles": {
-        ".short-story": "height:unset;",
-        ".short-title": "height:unset;"
-      },
-      "globalAttributes.add": {
-        "header": {
-          "translate": "unset;"
         }
       }
     },
@@ -24530,6 +24420,6 @@
       "isTransformPreTagNewLine": true
     }
   ],
-  "buildinConfigUpdatedAt": "2026-12-24T11:07:50.092Z",
-  "latestVersion": "1.36.6"
+  "buildinConfigUpdatedAt": "2026-12-24T11:08:58.000Z",
+  "latestVersion": "1.36.7"
 }
