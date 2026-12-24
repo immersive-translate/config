@@ -7099,6 +7099,7 @@
         "[data-testid='card.layoutLarge.detail'] > div:nth-child(2) {-webkit-line-clamp: unset!important;}",
         "[data-testid='card.layoutSmall.detail'] > div:nth-child(2) {-webkit-line-clamp: unset!important;}",
         "[data-testid='tweetText'],[style*='-webkit-line-clamp'] {-webkit-line-clamp: unset!important;}",
+        "[data-slot='embedded-tweet-frame'] article div[dir='auto'].text-body.text-primary.whitespace-pre-wrap.line-clamp-5:has(.immersive-translate-target-wrapper) {-webkit-line-clamp:unset!important;}",
         "[role=dialog] [style*='webkit-line-clamp'] {-webkit-line-clamp: unset!important;}",
         "[role=link] :has([data-testid=article-cover-image]) + [data-testid=testCondensedMedia] + [data-testid=tweetText]:not(:has(.immersive-translate-target-wrapper)) {-webkit-line-clamp:5!important;}",
         ".r-h9hxbl{width:unset;}",
@@ -24509,6 +24510,6 @@
       "isTransformPreTagNewLine": true
     }
   ],
-  "buildinConfigUpdatedAt": "2026-12-24T08:13:39.553Z",
+  "buildinConfigUpdatedAt": "2026-12-24T09:50:31.831Z",
   "latestVersion": "1.36.6"
 }
