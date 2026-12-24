@@ -7100,6 +7100,7 @@
         "[data-testid='card.layoutSmall.detail'] > div:nth-child(2) {-webkit-line-clamp: unset!important;}",
         "[data-testid='tweetText'],[style*='-webkit-line-clamp'] {-webkit-line-clamp: unset!important;}",
         "[data-slot='embedded-tweet-frame'] article div[dir='auto'].text-body.text-primary.whitespace-pre-wrap.line-clamp-5:has(.immersive-translate-target-wrapper) {-webkit-line-clamp:unset!important;}",
+        "[class*='line-clamp-'] > span[data-imt-clamp-unlocked='1']:has(.immersive-translate-target-wrapper) {overflow:visible!important;}",
         "[role=dialog] [style*='webkit-line-clamp'] {-webkit-line-clamp: unset!important;}",
         "[role=link] :has([data-testid=article-cover-image]) + [data-testid=testCondensedMedia] + [data-testid=tweetText]:not(:has(.immersive-translate-target-wrapper)) {-webkit-line-clamp:5!important;}",
         ".r-h9hxbl{width:unset;}",
@@ -15453,7 +15454,8 @@
       "imageRule.add": {
         "type": "manga",
         "imageSelectors": [
-          "img[class*='PageContainer__Image']"
+          "img[class*='PageContainer__Image']",
+          "img[class^=\"PageHorizontalViewerstyles__StyledImg\"]"
         ],
         "inValidSrcRegex": [
           "data:image/gif",
@@ -24511,6 +24513,6 @@
       "isTransformPreTagNewLine": true
     }
   ],
-  "buildinConfigUpdatedAt": "2026-12-24T10:00:25.107Z",
+  "buildinConfigUpdatedAt": "2026-12-24T10:11:07.774Z",
   "latestVersion": "1.36.6"
 }
