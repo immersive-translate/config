@@ -23846,7 +23846,6 @@
         "10420.sv05.novelgame.jp",
         "www.spacex.com/launches/*",
         "web.zhcxkj.com",
-        "post.alibaba.com/product/publish.htm*",
         "x.com"
       ],
       "excludeMatches": [
@@ -24458,6 +24457,6 @@
       "isTransformPreTagNewLine": true
     }
   ],
-  "buildinConfigUpdatedAt": "2026-12-23T15:17:16.108Z",
+  "buildinConfigUpdatedAt": "2026-12-24T04:54:52.912Z",
   "latestVersion": "1.36.6"
 }
