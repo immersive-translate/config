@@ -1017,7 +1017,8 @@
     "https://immersivetranslate.com/leaving/?url=https%3A%2F%2Fgem.cbc.ca[Gem CBC]",
     "https://immersivetranslate.com/leaving/?url=https%3A%2F%2Flearn.learn.nvidia.com[Learn.learn.nvidia.com]",
     "https://ramp.com[Ramp.com]",
-    "https://www.deeplearning.ai[Deeplearning.ai]"
+    "https://www.deeplearning.ai[Deeplearning.ai]",
+    "https://www.thenational.academy[Thenational.academy]"
   ],
   "isShowContextMenu": true,
   "enableInputTranslation": true,
@@ -23779,6 +23780,21 @@
       }
     },
     {
+      "id": "thenational-academy-www",
+      "matches": [
+        "www.thenational.academy"
+      ],
+      "subtitleRule.add": {
+        "type": "text_track_dynamic",
+        "videoPlayerSelector": "mux-player -> mux-video -> video",
+        "loadingContainerSelector": "mux-player",
+        "quickButtonRule": {
+          "appendSelector": "mux-player -> media-theme -> media-control-bar[part='control-bar bottom']",
+          "insertBeforeSelector": "mux-player -> media-theme -> media-control-bar[part='control-bar bottom'] media-captions-menu-button"
+        }
+      }
+    },
+    {
       "id": "common-vtt",
       "matches": [
         "academy.dair.ai",
@@ -24493,6 +24509,6 @@
       "isTransformPreTagNewLine": true
     }
   ],
-  "buildinConfigUpdatedAt": "2026-12-24T07:16:38.838Z",
+  "buildinConfigUpdatedAt": "2026-12-24T08:13:39.553Z",
   "latestVersion": "1.36.6"
 }
