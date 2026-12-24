@@ -15812,6 +15812,7 @@
           ".manga-page img[src*=\"webp\"]",
           ".manga-page .c-relative img[src*=\"jpg\"]",
           ".zoomable-area img",
+          "[class*='style_zoomable-area__'] > img[src*='/img-original/']",
           ".manga-page img",
           "[class*='style_manga-pages__'] > [class*='style_manga-page__'] > a > img[src]"
         ],
@@ -24510,6 +24511,6 @@
       "isTransformPreTagNewLine": true
     }
   ],
-  "buildinConfigUpdatedAt": "2026-12-24T09:50:31.831Z",
+  "buildinConfigUpdatedAt": "2026-12-24T10:00:25.107Z",
   "latestVersion": "1.36.6"
 }
