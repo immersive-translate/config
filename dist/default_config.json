@@ -23988,9 +23988,19 @@
       ]
     },
     {
+      "id": "claude-cookbook",
+      "matches": "platform.claude.com/cookbook/*",
+      "additionalExcludeSelectors.add": [
+        "article .code-scroll-region"
+      ]
+    },
+    {
       "id": "floatSites",
       "matches": [
         "docs.stripe.com"
+      ],
+      "additionalExcludeSelectors.add": [
+        "[data-testid=\"reference-element\"] > [data-testid=\"element-title\"] > div > div > span > span:nth-child(-n+2)"
       ],
       "injectedCss.add": [
         ".immersive-translate-target-translation-block-wrapper {display: inline !important;}"
@@ -24483,6 +24493,6 @@
       "isTransformPreTagNewLine": true
     }
   ],
-  "buildinConfigUpdatedAt": "2026-12-24T06:53:08.367Z",
+  "buildinConfigUpdatedAt": "2026-12-24T07:16:38.838Z",
   "latestVersion": "1.36.6"
 }
