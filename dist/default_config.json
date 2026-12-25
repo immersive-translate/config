@@ -23753,6 +23753,25 @@
       }
     },
     {
+      "id": "alibaba-product-publish",
+      "matches": [
+        "post.alibaba.com/product/publish.htm*"
+      ],
+      "injectedCss.add": [
+        ".rc-virtual-list-holder { overflow-y: auto !important; scrollbar-width: none; }"
+      ],
+      "additionalExcludeSelectors.remove": [
+        ".notranslate",
+        "[translate=no]"
+      ],
+      "preTranslateLimiter.add": {
+        "header.enableTranslate": true
+      },
+      "initialSelectorGlobalAttributes.remove": {
+        "header": {}
+      }
+    },
+    {
       "id": "autoHeight",
       "matches": [
         "*.sooplive.*",
@@ -24426,6 +24445,6 @@
       "isTransformPreTagNewLine": true
     }
   ],
-  "buildinConfigUpdatedAt": "2026-12-25T09:22:08.988Z",
+  "buildinConfigUpdatedAt": "2026-12-25T09:40:33.208Z",
   "latestVersion": "1.36.7"
 }
