@@ -22900,7 +22900,10 @@
     },
     {
       "id": "edclub.com",
-      "matches": "www.edclub.com",
+      "matches": [
+        "www.edclub.com",
+        "corevideo.edclub.app"
+      ],
       "excludeSelectors.add": [
         ".vjs-text-track-display"
       ],
@@ -24445,6 +24448,6 @@
       "isTransformPreTagNewLine": true
     }
   ],
-  "buildinConfigUpdatedAt": "2026-12-25T09:40:33.208Z",
+  "buildinConfigUpdatedAt": "2026-12-25T10:58:55.203Z",
   "latestVersion": "1.36.7"
 }
