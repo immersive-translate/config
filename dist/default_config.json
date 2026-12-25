@@ -16498,7 +16498,8 @@
         "enable": true,
         "type": "manga",
         "imageSelectors": [
-          "#mangaPages img"
+          "#mangaPages img",
+          "main div.relative > img.object-contain"
         ],
         "inValidSrcRegex": [
           "data:image/svg"
@@ -24425,6 +24426,6 @@
       "isTransformPreTagNewLine": true
     }
   ],
-  "buildinConfigUpdatedAt": "2026-12-25T08:48:05.587Z",
+  "buildinConfigUpdatedAt": "2026-12-25T09:22:08.988Z",
   "latestVersion": "1.36.7"
 }
