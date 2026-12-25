@@ -7265,7 +7265,7 @@
       ],
       "richMoreWordPercent": "0.5",
       "subtitleRule.add_v.[1.17.3]": {
-        "multipleVideoContainerSelector": ":is([data-testid='videoComponent'], div.relative.isolate:has(> video):is(:has(button[class~='lg:hidden']):has(button[class~='max-lg:hidden']), :has([class~='group/controls'] .justify-between > .grow.items-center)):not([data-testid='videoComponent'] *))",
+        "multipleVideoContainerSelector": ":is([data-testid='videoComponent'], div.relative.isolate:has(> video):is(:has(button[class~='lg:hidden']):has(button[class~='max-lg:hidden']), :has([class~='group/controls'] .justify-between > .grow.items-center)):not([data-testid='videoComponent'] *)), html[data-has-immersive-viewer] div.grid:has(> [class*='--immersive-controls-height'])",
         "quickButtonRule": {
           "appendSelector": "button[aria-label=\"Video Settings\"],button[aria-label=\"视频设置\"]<-parent<-parent<-parent",
           "insertBeforeSelector": "button[aria-label=\"Video Settings\"],button[aria-label=\"视频设置\"]<-parent<-parent",
@@ -7327,6 +7327,11 @@
           },
           {
             "appendSelector": ":scope:not([data-testid='videoComponent']) [class~='group/controls'] :is(.justify-between > .shrink-0.items-center, .justify-between:has(> .grow.items-center):not(:has(> .shrink-0.items-center)))",
+            "dismissOtherPlayerMenus": false,
+            "injectCSS": ":host { display: block !important; pointer-events: inherit !important; } .imt-quick-subtitle-button { width: 36px; height: 36px; margin: 0; justify-content: center; } .logo, .logo svg { width: 18px !important; height: 18px !important; } .imt-quick-subtitle-ai-subtitle-tip { transform: none; }"
+          },
+          {
+            "appendSelector": ":scope > [class*='--immersive-controls-height'] .ms-auto.items-center",
             "dismissOtherPlayerMenus": false,
             "injectCSS": ":host { display: block !important; pointer-events: inherit !important; } .imt-quick-subtitle-button { width: 36px; height: 36px; margin: 0; justify-content: center; } .logo, .logo svg { width: 18px !important; height: 18px !important; } .imt-quick-subtitle-ai-subtitle-tip { transform: none; }"
           }
@@ -24420,6 +24425,6 @@
       "isTransformPreTagNewLine": true
     }
   ],
-  "buildinConfigUpdatedAt": "2026-12-24T12:57:57.520Z",
+  "buildinConfigUpdatedAt": "2026-12-25T08:48:05.587Z",
   "latestVersion": "1.36.7"
 }
