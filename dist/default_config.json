@@ -7052,6 +7052,8 @@
         "[data-testid='UserCell'] [class='css-1jxf684 r-bcqeeo r-1ttztb7 r-qvutc0 r-poiln3']",
         "[data-testid='inlinePrompt']",
         "[data-testid=primaryColumn] [class='css-175oi2r r-kzbkwu r-3pj75a'] > div > span[class='css-1jxf684 r-bcqeeo r-1ttztb7 r-qvutc0 r-poiln3']",
+        "[data-testid=primaryColumn] div[aria-label][tabindex='0'] > div:has(> div[dir=auto]:first-child + div[dir] time) > div[dir=auto]:first-child",
+        "[data-testid=primaryColumn] div[aria-label][tabindex='0'] > div:has(> div[dir=auto]:first-child + div[dir] time) > div:has(time) + div > div[dir]",
         "[style*='-webkit-line-clamp']",
         ".tweet-text",
         ".js-quoted-tweet-text",
@@ -24448,6 +24450,6 @@
       "isTransformPreTagNewLine": true
     }
   ],
-  "buildinConfigUpdatedAt": "2026-12-25T17:21:42.578Z",
+  "buildinConfigUpdatedAt": "2026-12-26T03:36:53.043Z",
   "latestVersion": "1.36.7"
 }
