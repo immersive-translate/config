@@ -7078,6 +7078,7 @@
         "header",
         "[data-testid='radioGroupplayback_rate'] div",
         "[data-testid='userFollowIndicator']",
+        "[role=dialog]:has([data-slot=xds-modal-body] textarea[aria-label=\"What's happening?\"]) :is([data-slot=xds-modal-header],[data-slot=xds-modal-footer]) button[data-slot=xds-button]:has(> span.whitespace-nowrap)",
         "[class='css-901oao r-14j79pv r-37j5jr r-n6v787 r-16dba41 r-1cwl3u0 r-bcqeeo r-qvutc0']",
         "[class='css-175oi2r r-1wbh5a2 r-dnmrzs']",
         "[aria-label=Grok] button",
@@ -24450,6 +24451,6 @@
       "isTransformPreTagNewLine": true
     }
   ],
-  "buildinConfigUpdatedAt": "2026-12-26T03:36:53.043Z",
+  "buildinConfigUpdatedAt": "2026-12-26T04:35:50.258Z",
   "latestVersion": "1.36.7"
 }
